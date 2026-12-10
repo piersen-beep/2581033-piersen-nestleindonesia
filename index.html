@@ -1,911 +1,680 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Replika homepage Nestlé Indonesia dengan Tailwind CSS.">
 
     <title>Nestlé Indonesia - Good food, Good life</title>
+    <link rel="icon" type="image/png" href="images/nestle-icon.png">
 
-    
+    <!-- Tailwind CSS (versi browser/CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Gaya fokus keyboard untuk semua link & tombol -->
+    <style type="text/tailwindcss">
+        @layer base {
+            a:focus-visible,
+            button:focus-visible {
+                @apply outline-2 outline-offset-2 outline-green-500;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-white text-gray-800">
+<body id="top" class="bg-white text-gray-800 antialiased">
 
-    
-    <header class="bg-[#222222] text-white sticky top-0 z-50">
+    <!-- ================= HEADER (sama di semua halaman) ================= -->
+    <header class="sticky top-0 z-50 bg-[#222222] text-white shadow-md">
 
-        <div class="max-w-7xl mx-auto px-5 py-4">
-
-            <div class="flex items-center justify-between">
-
-                
-                <a href="#home" class="flex items-center gap-3">
-                    <img src="images/PT-Nestle-Indonesia-600px-logo.png"
-                         alt="Logo Nestlé Indonesia"
-                         class="w-16 h-auto">
-
-                    <span class="text-sm font-medium hidden sm:block">
-                        Good food, Good life
-                    </span>
+        <!-- Bar atas (seperti situs asli) -->
+        <div class="hidden border-b border-white/10 bg-black/30 text-xs text-gray-300 sm:block">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
+                <span>🌐 Indonesia</span>
+                <a href="contact_us.html"
+                   class="transition duration-200 hover:text-green-400">
+                    Kontak Kami
                 </a>
-
-                
-                <nav class="hidden lg:flex items-center gap-6 text-sm">
-
-                    <a href="#about" class="hover:text-green-400">
-                        Tentang Nestlé
-                    </a>
-
-                    <a href="#kisah" class="hover:text-green-400">
-                        Kisah
-                    </a>
-
-                    <a href="#sustainability" class="hover:text-green-400">
-                        Sustainability
-                    </a>
-
-                    <a href="#produk" class="hover:text-green-400">
-                        Produk
-                    </a>
-
-                    <a href="#nutrisi" class="hover:text-green-400">
-                        Nutrisi
-                    </a>
-
-                    <a href="#berita" class="hover:text-green-400">
-                        Berita
-                    </a>
-
-                    <a href="#careers" class="hover:text-green-400">
-                        Careers
-                    </a>
-
-                </nav>
-
-                
-                <button id="menuButton"
-                        class="lg:hidden text-2xl"
-                        aria-label="Buka menu"
-                        aria-expanded="false">
-                    ☰
-                </button>
-
             </div>
+        </div>
 
-            
-            <nav id="mobileMenu"
-                 class="hidden lg:hidden flex-col gap-4 pt-5 text-sm">
+        <!-- Logo + menu -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
 
-                <a href="#about">Tentang Nestlé</a>
-                <a href="#kisah">Kisah</a>
-                <a href="#sustainability">Sustainability</a>
-                <a href="#produk">Produk</a>
-                <a href="#nutrisi">Nutrisi</a>
-                <a href="#berita">Berita</a>
-                <a href="#careers">Careers</a>
+            <a href="index.html"
+               class="rounded-md bg-white px-3 py-2 transition duration-200 hover:shadow-lg hover:shadow-black/30">
+                <img src="images/nestle-logo.png"
+                     alt="Nestlé - Good food, Good life"
+                     class="h-8 w-auto md:h-9">
+            </a>
 
+            <!-- Menu desktop / tablet -->
+            <nav aria-label="Menu utama" class="hidden items-center gap-1 text-sm md:flex">
+                <a href="index.html" aria-current="page" class="rounded-full bg-green-700 px-4 py-2 font-semibold text-white">Home</a>
+                <a href="biodata.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+                <a href="contact_us.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Contact Us</a>
+                <a href="posts.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Posts</a>
+                <a href="freepage.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Free Content Page</a>
             </nav>
 
+            <!-- Tombol menu mobile -->
+            <button id="menuButton"
+                    type="button"
+                    class="rounded-lg p-2 text-2xl leading-none transition duration-200 hover:bg-white/10 active:scale-95 md:hidden"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                <span id="menuIcon" aria-hidden="true">☰</span>
+            </button>
+
         </div>
+
+        <!-- Menu mobile: JS menukar class "hidden" <-> "flex" -->
+        <nav id="mobileMenu"
+             aria-label="Menu utama (mobile)"
+             class="hidden flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 text-base md:hidden">
+            <a href="index.html" aria-current="page" class="rounded-lg bg-green-700 px-3 py-3 font-semibold text-white">Home</a>
+            <a href="biodata.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+            <a href="contact_us.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Contact Us</a>
+            <a href="posts.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Posts</a>
+            <a href="freepage.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Free Content Page</a>
+        </nav>
 
     </header>
 
 
-    
     <main>
 
-        
-        <section id="home" class="relative bg-[#222222]">
+        <!-- ================= HERO CAROUSEL (4 slide, seperti situs asli) ================= -->
+        <section id="home" class="relative bg-[#222222]" aria-label="Sorotan utama">
 
-            <div id="slide1" class="relative h-[480px] md:h-[580px]">
+            <div class="relative h-[520px] md:h-[600px]">
 
-                <img
-                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600"
-                    alt="Pemandangan pertanian dan peternakan"
-                    class="absolute inset-0 w-full h-full object-cover">
+                <!-- Slide 1 -->
+                <div class="slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-in-out">
+                    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=1600"
+                         alt="Aneka makanan sehat di atas meja"
+                         class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/10"></div>
+                    <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pb-16 text-white">
+                        <p class="mb-4 text-sm font-semibold tracking-wide text-green-300">BERITA NESTLÉ</p>
+                        <h1 class="mb-5 max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
+                            Nestlé Indonesia Bagikan Pembelajaran Hasil Studi Lanjutan
+                        </h1>
+                        <p class="mb-8 max-w-xl leading-relaxed text-gray-100">
+                            Simak kabar terbaru tentang upaya Nestlé Indonesia bersama para mitranya.
+                        </p>
+                        <a href="#berita"
+                           class="w-fit rounded-full bg-green-700 px-7 py-3 font-semibold transition duration-200 hover:bg-green-600 hover:shadow-lg active:scale-95">
+                            Baca Selengkapnya
+                        </a>
+                    </div>
+                </div>
 
-                <div class="absolute inset-0 bg-black/50"></div>
+                <!-- Slide 2 -->
+                <div class="slide pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out" inert>
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600"
+                         alt="Semangkuk makanan bergizi"
+                         class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/10"></div>
+                    <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pb-16 text-white">
+                        <p class="mb-4 text-sm font-semibold tracking-wide text-green-300">NUTRISI</p>
+                        <h2 class="mb-5 max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
+                            Penanganan Stunting melalui Intervensi Nutrisi
+                        </h2>
+                        <p class="mb-8 max-w-xl leading-relaxed text-gray-100">
+                            Gizi yang baik sejak dini menjadi fondasi tumbuh kembang anak Indonesia.
+                        </p>
+                        <a href="#berita"
+                           class="w-fit rounded-full bg-green-700 px-7 py-3 font-semibold transition duration-200 hover:bg-green-600 hover:shadow-lg active:scale-95">
+                            Baca Selengkapnya
+                        </a>
+                    </div>
+                </div>
 
-                <div class="relative max-w-7xl mx-auto px-6 h-full
-                            flex flex-col justify-center text-white">
+                <!-- Slide 3 -->
+                <div class="slide pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out" inert>
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1600"
+                         alt="Lingkungan hijau dan asri"
+                         class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/10"></div>
+                    <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pb-16 text-white">
+                        <p class="mb-4 text-sm font-semibold tracking-wide text-green-300">SUSTAINABILITY</p>
+                        <h2 class="mb-5 max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
+                            Nestlé MILO Dorong Kepedulian Lingkungan melalui Energy for Good
+                        </h2>
+                        <p class="mb-8 max-w-xl leading-relaxed text-gray-100">
+                            Mengajak generasi muda bergerak aktif sekaligus peduli lingkungan.
+                        </p>
+                        <a href="#sustainability"
+                           class="w-fit rounded-full bg-green-700 px-7 py-3 font-semibold transition duration-200 hover:bg-green-600 hover:shadow-lg active:scale-95">
+                            Selengkapnya
+                        </a>
+                    </div>
+                </div>
 
-                    <p class="text-green-300 font-semibold mb-4">
-                        GOOD FOOD, GOOD LIFE
-                    </p>
-
-                    <h1 class="text-3xl md:text-5xl font-bold
-                               max-w-2xl mb-5">
-                        Memajukan Peternakan Sapi Perah
-                    </h1>
-
-                    <p class="max-w-xl text-gray-100 mb-8 leading-relaxed">
-                        Bersama mitra lokal, Nestlé berupaya mendukung
-                        perkembangan peternakan dan kualitas produk
-                        susu di Indonesia.
-                    </p>
-
-                    <a href="#about"
-                       class="bg-green-700 hover:bg-green-800
-                              px-7 py-3 rounded-full w-fit
-                              font-semibold transition">
-                        Baca Lebih Lanjut
-                    </a>
-
+                <!-- Slide 4 -->
+                <div class="slide pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out" inert>
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600"
+                         alt="Pemandangan pertanian dan peternakan saat matahari terbenam"
+                         class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/10"></div>
+                    <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pb-16 text-white">
+                        <p class="mb-4 text-sm font-semibold tracking-wide text-green-300">GOOD FOOD, GOOD LIFE</p>
+                        <h2 class="mb-5 max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
+                            Memajukan Peternakan Sapi Perah
+                        </h2>
+                        <p class="mb-8 max-w-xl leading-relaxed text-gray-100">
+                            Bersama mitra lokal, Nestlé berupaya mendukung perkembangan
+                            peternakan dan kualitas produk susu di Indonesia.
+                        </p>
+                        <a href="#indonesia"
+                           class="w-fit rounded-full bg-green-700 px-7 py-3 font-semibold transition duration-200 hover:bg-green-600 hover:shadow-lg active:scale-95">
+                            Baca Lebih Lanjut
+                        </a>
+                    </div>
                 </div>
 
             </div>
 
+            <!-- Kontrol slider -->
+            <div class="absolute inset-x-0 bottom-0 z-10 bg-green-800 text-white">
+                <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
 
-            <div id="slide2" class="relative h-[480px] md:h-[580px] hidden">
-
-                <img
-                    src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=1600"
-                    alt="Makanan sehat dan bergizi"
-                    class="absolute inset-0 w-full h-full object-cover">
-
-                <div class="absolute inset-0 bg-black/55"></div>
-
-                <div class="relative max-w-7xl mx-auto px-6 h-full
-                            flex flex-col justify-center text-white">
-
-                    <p class="text-green-300 font-semibold mb-4">
-                        GOOD FOOD, GOOD LIFE
-                    </p>
-
-                    <h2 class="text-3xl md:text-5xl font-bold
-                               max-w-2xl mb-5">
-                        Menciptakan Kehidupan yang Lebih Sehat
-                    </h2>
-
-                    <p class="max-w-xl mb-8 leading-relaxed">
-                        Menghadirkan makanan dan minuman berkualitas
-                        untuk mendukung kehidupan masyarakat.
-                    </p>
-
-                    <a href="#sustainability"
-                       class="bg-green-700 hover:bg-green-800
-                              px-7 py-3 rounded-full w-fit
-                              font-semibold transition">
-                        Selengkapnya
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            
-            <div class="absolute bottom-0 left-0 w-full
-                        bg-green-800 text-white py-4">
-
-                <div class="max-w-7xl mx-auto px-6
-                            flex justify-between items-center">
-
-                    <button onclick="changeSlide(1)"
-                            class="hover:text-green-300">
+                    <button id="prevSlide" type="button"
+                            class="rounded-full px-3 py-2 transition duration-200 hover:bg-white/10 hover:text-green-300 active:scale-95">
                         ← Sebelumnya
                     </button>
 
-                    <span id="slideNumber" class="text-sm">
-                        01 / 02
-                    </span>
+                    <div class="flex items-center gap-4">
+                        <div id="slideDots" class="hidden items-center gap-2 sm:flex">
+                            <button type="button" aria-label="Ke slide 1" class="h-2.5 w-2.5 rounded-full bg-white transition duration-200 hover:scale-125"></button>
+                            <button type="button" aria-label="Ke slide 2" class="h-2.5 w-2.5 rounded-full bg-white/40 transition duration-200 hover:scale-125"></button>
+                            <button type="button" aria-label="Ke slide 3" class="h-2.5 w-2.5 rounded-full bg-white/40 transition duration-200 hover:scale-125"></button>
+                            <button type="button" aria-label="Ke slide 4" class="h-2.5 w-2.5 rounded-full bg-white/40 transition duration-200 hover:scale-125"></button>
+                        </div>
+                        <span id="slideNumber" class="text-sm tabular-nums">01 / 04</span>
+                    </div>
 
-                    <button onclick="changeSlide(2)"
-                            class="hover:text-green-300">
+                    <button id="nextSlide" type="button"
+                            class="rounded-full px-3 py-2 transition duration-200 hover:bg-white/10 hover:text-green-300 active:scale-95">
                         Selanjutnya →
                     </button>
 
                 </div>
-
             </div>
 
         </section>
 
 
-        
-        <section id="about" class="bg-[#222222] text-white py-20">
+        <!-- ================= STRATEGI BISNIS ================= -->
+        <section id="about" class="scroll-mt-28 bg-[#222222] py-20 text-white">
+            <div class="mx-auto max-w-7xl px-6">
 
-            <div class="max-w-6xl mx-auto px-6">
+                <p class="mb-4 font-semibold text-green-400">STRATEGI BISNIS</p>
 
-                <p class="text-green-400 font-semibold mb-4">
-                    STRATEGI BISNIS
-                </p>
+                <h2 class="mb-8 text-3xl font-bold md:text-4xl">Good food, Good life.</h2>
 
-                <h2 class="text-3xl md:text-4xl font-bold mb-8">
-                    Good food, Good life.
-                </h2>
-
-                <p class="text-gray-300 max-w-3xl text-lg
-                          leading-relaxed">
-                    Nestlé adalah perusahaan makanan dan minuman
-                    yang berkomitmen menghadirkan produk berkualitas.
-                    Melalui fokus pada nutrisi, kesehatan, dan
-                    kelezatan, Nestlé berupaya meningkatkan kualitas
+                <p class="max-w-3xl text-lg leading-relaxed text-gray-300">
+                    Nestlé adalah perusahaan makanan dan minuman yang berkomitmen
+                    menghadirkan produk berkualitas. Melalui fokus pada nutrisi,
+                    kesehatan, dan kelezatan, Nestlé berupaya meningkatkan kualitas
                     hidup setiap individu.
                 </p>
 
                 <a href="#indonesia"
-                   class="inline-block mt-8 border border-white
-                          px-6 py-3 rounded hover:bg-white
-                          hover:text-black transition">
+                   class="mt-8 inline-block rounded border border-white px-6 py-3 transition duration-200 hover:bg-white hover:text-black active:scale-95">
                     Tentang Nestlé
                 </a>
 
             </div>
-
         </section>
 
 
-        
-        <section id="indonesia" class="bg-[#16708D] text-white py-20">
+        <!-- ================= NESTLÉ DI INDONESIA (7 angka kunci) ================= -->
+        <section id="indonesia" class="scroll-mt-28 bg-[#16708D] py-20 text-white">
+            <div class="mx-auto max-w-7xl px-6">
 
-            <div class="max-w-7xl mx-auto px-6">
-
-                <h2 class="text-3xl md:text-4xl font-bold mb-12">
-                    Nestlé di Indonesia
-                </h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                    
-                    <div class="flex flex-col sm:flex-row
-                                items-center gap-5">
-
-                        <div class="bg-white rounded-lg p-4
-                                    w-24 h-24 flex items-center
-                                    justify-center shrink-0">
-
-                            <img
-                                src="images/PT-Nestle-Indonesia-600px-logo.png"
-                                alt="Logo Nestlé"
-                                class="w-full">
-
-                        </div>
-
-                        <div>
-                            <h3 class="text-2xl font-bold">
-                                Lebih dari 50 tahun
-                            </h3>
-
-                            <p class="text-blue-100">
-                                Berkontribusi di Indonesia.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    
-                    <div class="flex flex-col sm:flex-row
-                                items-center gap-5">
-
-                        <div class="bg-white rounded-lg p-4
-                                    w-24 h-24 flex items-center
-                                    justify-center shrink-0">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=300"
-                                alt="Pertanian Indonesia"
-                                class="w-full h-full object-cover rounded">
-
-                        </div>
-
-                        <div>
-                            <h3 class="text-2xl font-bold">
-                                Kemitraan Lokal
-                            </h3>
-
-                            <p class="text-blue-100">
-                                Mendukung petani dan peternak Indonesia.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    
-                    <div class="flex flex-col sm:flex-row
-                                items-center gap-5">
-
-                        <div class="bg-white rounded-lg p-4
-                                    w-24 h-24 flex items-center
-                                    justify-center shrink-0">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300"
-                                alt="Produk makanan"
-                                class="w-full h-full object-cover rounded">
-
-                        </div>
-
-                        <div>
-                            <h3 class="text-2xl font-bold">
-                                Beragam Produk
-                            </h3>
-
-                            <p class="text-blue-100">
-                                Menghadirkan produk untuk masyarakat.
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <a href="#about"
-                   class="inline-block mt-12 bg-white text-blue-900
-                          px-6 py-3 rounded hover:bg-gray-200">
-                    Selengkapnya
-                </a>
-
-            </div>
-
-        </section>
-
-
-        
-        <section id="produk"
-                 class="relative py-24 overflow-hidden">
-
-            <img
-                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600"
-                alt="Keluarga menikmati waktu bersama"
-                class="absolute inset-0 w-full h-full object-cover">
-
-            <div class="absolute inset-0 bg-black/60"></div>
-
-            <div class="relative max-w-7xl mx-auto px-6 text-white">
-
-                <h2 class="text-3xl md:text-4xl font-bold mb-6">
-                    Temukan Produk Kami
-                </h2>
-
-                <p class="max-w-2xl text-gray-100 mb-12">
-                    Jelajahi berbagai produk Nestlé yang hadir
-                    untuk mendukung kebutuhan nutrisi dan
-                    kehidupan sehari-hari.
+                <h2 class="mb-4 text-3xl font-bold md:text-4xl">Nestlé di Indonesia</h2>
+                <p class="mb-12 max-w-2xl text-blue-100">
+                    Sekilas tentang kehadiran Nestlé di Indonesia.
                 </p>
 
+                <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
 
-                
-                <div class="grid grid-cols-2 sm:grid-cols-3
-                            md:grid-cols-4 lg:grid-cols-5 gap-5">
-
-                    <div class="bg-white text-gray-900 rounded-full
-                                aspect-square flex flex-col
-                                items-center justify-center
-                                shadow-lg hover:scale-105 transition">
-
-                        <span class="text-3xl font-black text-red-700">
-                            KitKat
-                        </span>
-
-                        <span class="text-xs">Cokelat</span>
-
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">50+</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">tahun berkontribusi di Indonesia</p>
                     </div>
 
-
-                    <div class="bg-white text-gray-900 rounded-full
-                                aspect-square flex flex-col
-                                items-center justify-center
-                                shadow-lg hover:scale-105 transition">
-
-                        <span class="text-2xl font-black text-black">
-                            NESCAFÉ
-                        </span>
-
-                        <span class="text-xs">Kopi</span>
-
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">93%</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">produk dibuat secara lokal</p>
                     </div>
 
-
-                    <div class="bg-white text-gray-900 rounded-full
-                                aspect-square flex flex-col
-                                items-center justify-center
-                                shadow-lg hover:scale-105 transition">
-
-                        <span class="text-3xl font-black text-green-700">
-                            MILO
-                        </span>
-
-                        <span class="text-xs">Minuman cokelat</span>
-
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">100%</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">produk di pasaran bersertifikat halal</p>
                     </div>
 
-
-                    <div class="bg-white text-gray-900 rounded-full
-                                aspect-square flex flex-col
-                                items-center justify-center
-                                shadow-lg hover:scale-105 transition">
-
-                        <span class="text-3xl font-black text-blue-700">
-                            DANCOW
-                        </span>
-
-                        <span class="text-xs">Nutrisi</span>
-
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">25</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">lokasi</p>
                     </div>
 
-
-                    <div class="bg-white text-gray-900 rounded-full
-                                aspect-square flex flex-col
-                                items-center justify-center
-                                shadow-lg hover:scale-105 transition">
-
-                        <span class="text-2xl font-black text-red-600">
-                            CERELAC
-                        </span>
-
-                        <span class="text-xs">Makanan bayi</span>
-
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">3.200</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">karyawan</p>
                     </div>
+
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">12.500</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">peternak sapi perah</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15 md:p-6">
+                        <p class="text-3xl font-bold md:text-4xl">12.600</p>
+                        <p class="mt-2 text-sm text-blue-100 md:text-base">petani kopi</p>
+                    </div>
+
+                    <a href="https://www.nestle.co.id/" target="_blank" rel="noopener"
+                       class="flex flex-col justify-between rounded-2xl bg-white p-5 text-[#16708D] transition duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95 md:p-6">
+                        <span class="text-lg font-bold">Selengkapnya</span>
+                        <span class="mt-4 text-2xl">→</span>
+                    </a>
 
                 </div>
 
-                <a href="#berita"
-                   class="inline-block mt-12 bg-white text-gray-900
-                          px-7 py-3 rounded hover:bg-gray-200">
-                    Lihat Produk
-                </a>
-
             </div>
-
         </section>
 
 
-        
-        <section id="berita" class="bg-[#222222] text-white py-20">
+        <!-- ================= TEMUKAN PRODUK KAMI (dengan filter kategori) ================= -->
+        <section id="produk" class="relative scroll-mt-28 overflow-hidden py-20 md:py-24">
 
-            <div class="max-w-7xl mx-auto px-6">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600"
+                 alt="Keluarga menikmati waktu bersama"
+                 class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-black/65"></div>
 
-                <h2 class="text-3xl md:text-4xl font-bold mb-12">
-                    Berita Terbaru
-                </h2>
+            <div class="relative mx-auto max-w-7xl px-6 text-white">
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <h2 class="mb-4 text-3xl font-bold md:text-4xl">Temukan Produk Kami</h2>
+                <p class="mb-8 max-w-2xl text-gray-100">
+                    Jelajahi berbagai produk Nestlé untuk kebutuhan nutrisi dan
+                    kehidupan sehari-hari. Pilih kategori untuk menyaring merek.
+                </p>
 
-                    
-                    <article class="border-t border-gray-600 pt-6">
+                <!-- Tombol filter -->
+                <div class="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter kategori produk">
+                    <button type="button" data-filter="semua" aria-pressed="true"
+                            class="rounded-full border border-white/70 bg-white px-4 py-2 text-sm text-gray-900 transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Semua</button>
+                    <button type="button" data-filter="cokelat" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Cokelat</button>
+                    <button type="button" data-filter="sereal" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Sereal</button>
+                    <button type="button" data-filter="anak" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Nutrisi Anak</button>
+                    <button type="button" data-filter="kuliner" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Produk Kuliner</button>
+                    <button type="button" data-filter="kopi" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Kopi</button>
+                    <button type="button" data-filter="susu" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Susu</button>
+                    <button type="button" data-filter="hewan" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Makanan Hewan Peliharaan</button>
+                    <button type="button" data-filter="professional" aria-pressed="false"
+                            class="rounded-full border border-white/70 px-4 py-2 text-sm transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">Nestlé Professional</button>
+                </div>
 
-                        <img
-                            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
-                            alt="Kegiatan pertanian"
-                            class="w-full h-48 object-cover rounded mb-5">
+                <!-- Daftar merek: JS menyembunyikan <li> yang tidak cocok -->
+                <ul id="productList" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
 
-                        <p class="text-green-400 text-sm mb-3">
-                            Berita Nestlé
-                        </p>
+                    <li data-category="cokelat">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-2xl font-black text-red-700 md:text-3xl">KitKat</span>
+                            <span class="mt-1 text-xs text-gray-600">Cokelat</span>
+                        </div>
+                    </li>
 
-                        <h3 class="text-xl font-semibold mb-4">
-                            Mendukung Petani dan Peternak Lokal
-                        </h3>
+                    <li data-category="cokelat susu">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-2xl font-black text-green-700 md:text-3xl">MILO</span>
+                            <span class="mt-1 text-xs text-gray-600">Minuman cokelat</span>
+                        </div>
+                    </li>
 
-                        <a href="#indonesia"
-                           class="text-green-400 hover:text-white">
+                    <li data-category="susu anak">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-2xl font-black text-blue-700 md:text-3xl">DANCOW</span>
+                            <span class="mt-1 text-xs text-gray-600">Susu &amp; nutrisi anak</span>
+                        </div>
+                    </li>
+
+                    <li data-category="susu">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-xl font-black leading-tight text-red-600 md:text-2xl">BEAR BRAND</span>
+                            <span class="mt-1 text-xs text-gray-600">Susu steril</span>
+                        </div>
+                    </li>
+
+                    <li data-category="kopi">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-xl font-black text-black md:text-2xl">NESCAFÉ</span>
+                            <span class="mt-1 text-xs text-gray-600">Kopi</span>
+                        </div>
+                    </li>
+
+                    <li data-category="anak">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-xl font-black text-amber-600 md:text-2xl">CERELAC</span>
+                            <span class="mt-1 text-xs text-gray-600">Makanan bayi</span>
+                        </div>
+                    </li>
+
+                    <li data-category="kuliner">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-2xl font-black text-red-600 md:text-3xl">MAGGI</span>
+                            <span class="mt-1 text-xs text-gray-600">Produk kuliner</span>
+                        </div>
+                    </li>
+
+                    <li data-category="sereal">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-xl font-black leading-tight text-amber-800 md:text-2xl">KOKO KRUNCH</span>
+                            <span class="mt-1 text-xs text-gray-600">Sereal</span>
+                        </div>
+                    </li>
+
+                    <li data-category="hewan">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-2xl font-black text-red-700 md:text-3xl">PURINA</span>
+                            <span class="mt-1 text-xs text-gray-600">Makanan hewan</span>
+                        </div>
+                    </li>
+
+                    <li data-category="professional">
+                        <div class="flex aspect-square flex-col items-center justify-center rounded-full bg-white px-3 text-center text-gray-900 shadow-lg transition duration-300 hover:scale-105">
+                            <span class="text-base font-black leading-tight text-gray-800 md:text-lg">NESTLÉ PROFESSIONAL</span>
+                            <span class="mt-1 text-xs text-gray-600">Layanan makanan</span>
+                        </div>
+                    </li>
+
+                </ul>
+
+                <p id="productEmpty" class="hidden text-gray-200">Belum ada merek di kategori ini.</p>
+
+                <button id="showAllProducts" type="button"
+                        class="mt-12 inline-block rounded bg-white px-7 py-3 font-semibold text-gray-900 transition duration-200 hover:bg-gray-200 active:scale-95">
+                    Tampilkan Semua Produk
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- ================= BERITA TERBARU ================= -->
+        <section id="berita" class="scroll-mt-28 bg-[#222222] py-20 text-white">
+            <div class="mx-auto max-w-7xl px-6">
+
+                <h2 class="mb-12 text-3xl font-bold md:text-4xl">Berita Terbaru</h2>
+
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+
+                    <article class="group border-t border-gray-600 pt-6">
+                        <div class="mb-5 overflow-hidden rounded">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+                                 alt="Kegiatan pertanian"
+                                 class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <p class="mb-3 text-sm text-green-400">Siaran Pers</p>
+                        <h3 class="mb-4 text-xl font-semibold">Mendukung Petani dan Peternak Lokal</h3>
+                        <a href="#indonesia" class="inline-block text-green-400 transition duration-200 hover:translate-x-1 hover:text-white">
                             Baca Selengkapnya →
                         </a>
-
                     </article>
 
-
-                    
-                    <article class="border-t border-gray-600 pt-6">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600"
-                            alt="Makanan bergizi"
-                            class="w-full h-48 object-cover rounded mb-5">
-
-                        <p class="text-green-400 text-sm mb-3">
-                            Nutrisi dan Kesehatan
-                        </p>
-
-                        <h3 class="text-xl font-semibold mb-4">
-                            Pentingnya Nutrisi untuk Kehidupan
-                        </h3>
-
-                        <a href="#nutrisi"
-                           class="text-green-400 hover:text-white">
+                    <article class="group border-t border-gray-600 pt-6">
+                        <div class="mb-5 overflow-hidden rounded">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600"
+                                 alt="Makanan bergizi"
+                                 class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <p class="mb-3 text-sm text-green-400">Nutrisi dan Kesehatan</p>
+                        <h3 class="mb-4 text-xl font-semibold">Pentingnya Nutrisi untuk Kehidupan</h3>
+                        <a href="#produk" class="inline-block text-green-400 transition duration-200 hover:translate-x-1 hover:text-white">
                             Baca Selengkapnya →
                         </a>
-
                     </article>
 
-
-                    
-                    <article class="border-t border-gray-600 pt-6">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600"
-                            alt="Lingkungan hijau"
-                            class="w-full h-48 object-cover rounded mb-5">
-
-                        <p class="text-green-400 text-sm mb-3">
-                            Sustainability
-                        </p>
-
-                        <h3 class="text-xl font-semibold mb-4">
-                            Bersama Menciptakan Masa Depan Berkelanjutan
-                        </h3>
-
-                        <a href="#sustainability"
-                           class="text-green-400 hover:text-white">
+                    <article class="group border-t border-gray-600 pt-6">
+                        <div class="mb-5 overflow-hidden rounded">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600"
+                                 alt="Kegiatan pelestarian lingkungan"
+                                 class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+                        </div>
+                        <p class="mb-3 text-sm text-green-400">Sustainability</p>
+                        <h3 class="mb-4 text-xl font-semibold">Bersama Menciptakan Masa Depan Berkelanjutan</h3>
+                        <a href="#sustainability" class="inline-block text-green-400 transition duration-200 hover:translate-x-1 hover:text-white">
                             Baca Selengkapnya →
                         </a>
-
                     </article>
 
                 </div>
 
-                <a href="#home"
-                   class="inline-block mt-12 border border-white
-                          px-6 py-3 rounded hover:bg-white
-                          hover:text-black transition">
-                    Berita Lainnya
+                <a href="posts.html"
+                   class="mt-12 inline-block rounded border border-white px-6 py-3 transition duration-200 hover:bg-white hover:text-black active:scale-95">
+                    Lihat Postingan Lainnya
                 </a>
 
             </div>
-
         </section>
 
 
-        
-        <section id="sustainability"
-                 class="bg-[#F4F5F1] py-20">
+        <!-- ================= SUSTAINABILITY (4 kartu bernomor) ================= -->
+        <section id="sustainability" class="scroll-mt-28 bg-[#F4F5F1] py-20">
+            <div class="mx-auto max-w-7xl px-6">
 
-            <div class="max-w-7xl mx-auto px-6">
-
-                <h2 class="text-3xl md:text-4xl font-bold mb-5">
-                    Mewujudkan Masa Depan yang Lebih Sehat
-                    bagi Masyarakat dan Bumi
+                <h2 class="mb-5 max-w-3xl text-3xl font-bold md:text-4xl">
+                    Mewujudkan Masa Depan yang Lebih Sehat bagi Masyarakat dan Bumi
                 </h2>
-
-                <p class="text-gray-600 max-w-3xl mb-12">
-                    Nestlé berkomitmen untuk berkontribusi
-                    terhadap lingkungan dan masyarakat
-                    melalui berbagai program keberlanjutan.
+                <p class="mb-12 max-w-3xl text-gray-600">
+                    Nestlé berkomitmen berkontribusi terhadap lingkungan dan
+                    masyarakat melalui berbagai program keberlanjutan.
                 </p>
 
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                    <article class="bg-green-800 text-white
-                                    rounded-xl overflow-hidden">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600"
-                            alt="Lingkungan alam"
-                            class="w-full h-48 object-cover">
-
-                        <div class="p-6">
-
-                            <h3 class="text-xl font-bold mb-3">
-                                Lingkungan
-                            </h3>
-
-                            <p class="text-green-100">
-                                Menjaga lingkungan dan mendukung
-                                keberlanjutan sumber daya alam.
-                            </p>
-
-                        </div>
-
+                    <article class="flex flex-col rounded-2xl bg-green-900 p-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <span class="text-5xl font-black text-green-300/80">01</span>
+                        <h3 class="mt-6 mb-3 text-xl font-bold">Perjalanan Menuju Net Zero</h3>
+                        <p class="text-green-100">Langkah bertahap mengurangi emisi gas rumah kaca di seluruh rantai pasok.</p>
                     </article>
 
-
-                    <article class="bg-green-700 text-white
-                                    rounded-xl overflow-hidden">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
-                            alt="Pertanian berkelanjutan"
-                            class="w-full h-48 object-cover">
-
-                        <div class="p-6">
-
-                            <h3 class="text-xl font-bold mb-3">
-                                Pertanian Regeneratif
-                            </h3>
-
-                            <p class="text-green-100">
-                                Mendukung praktik pertanian
-                                yang lebih berkelanjutan.
-                            </p>
-
-                        </div>
-
+                    <article class="flex flex-col rounded-2xl bg-green-800 p-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <span class="text-5xl font-black text-green-300/80">02</span>
+                        <h3 class="mt-6 mb-3 text-xl font-bold">Pertanian Regeneratif</h3>
+                        <p class="text-green-100">Mendukung petani menerapkan praktik yang menjaga kesehatan tanah dan air.</p>
                     </article>
 
+                    <article class="flex flex-col rounded-2xl bg-green-700 p-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <span class="text-5xl font-black text-green-200/80">03</span>
+                        <h3 class="mt-6 mb-3 text-xl font-bold">Kemasan Berkelanjutan</h3>
+                        <p class="text-green-100">Mengurangi plastik dan merancang kemasan yang lebih mudah didaur ulang.</p>
+                    </article>
 
-                    <article class="bg-green-900 text-white
-                                    rounded-xl overflow-hidden">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600"
-                            alt="Pelestarian lingkungan"
-                            class="w-full h-48 object-cover">
-
-                        <div class="p-6">
-
-                            <h3 class="text-xl font-bold mb-3">
-                                Kemasan Berkelanjutan
-                            </h3>
-
-                            <p class="text-green-100">
-                                Mendukung pengelolaan kemasan
-                                dan pengurangan dampak lingkungan.
-                            </p>
-
-                        </div>
-
+                    <article class="flex flex-col rounded-2xl bg-[#16708D] p-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <span class="text-5xl font-black text-blue-200/80">04</span>
+                        <h3 class="mt-6 mb-3 text-xl font-bold">Kopi yang Berkelanjutan</h3>
+                        <p class="text-blue-100">Mendampingi petani kopi agar hasil panen dan kesejahteraannya meningkat.</p>
                     </article>
 
                 </div>
 
             </div>
-
         </section>
 
 
-        
-        <section id="careers"
-                 class="grid grid-cols-1 md:grid-cols-2">
+        <!-- ================= CAREERS ================= -->
+        <section id="careers" class="grid scroll-mt-28 grid-cols-1 md:grid-cols-2">
 
-            <div class="bg-[#8B005D] text-white
-                        px-8 md:px-16 py-16
-                        flex flex-col justify-center">
+            <div class="flex flex-col justify-center bg-[#8B005D] px-6 py-16 text-white md:px-16">
 
-                <p class="text-pink-200 font-semibold mb-4">
-                    BERKARIER BERSAMA NESTLÉ
+                <p class="mb-4 font-semibold text-pink-200">BERKARIER BERSAMA NESTLÉ</p>
+                <h2 class="mb-6 text-3xl font-bold md:text-4xl">Careers with purpose</h2>
+                <p class="mb-8 leading-relaxed text-pink-100">
+                    Temukan kesempatan untuk mengembangkan potensi dan menjadi
+                    bagian dari perjalanan Nestlé.
                 </p>
 
-                <h2 class="text-3xl md:text-4xl
-                           font-bold mb-6">
-                    Bangun Masa Depan Bersama Kami
-                </h2>
-
-                <p class="text-pink-100 leading-relaxed mb-8">
-                    Temukan kesempatan untuk mengembangkan
-                    potensi dan menjadi bagian dari perjalanan
-                    Nestlé.
-                </p>
-
-                <a href="#footer"
-                   class="border border-white px-6 py-3
-                          rounded w-fit hover:bg-white
-                          hover:text-[#8B005D] transition">
-                    Pelajari Karier
-                </a>
+                <!-- Pencarian lowongan: hanya tampilan (tidak ada backend) -->
+                <form id="jobSearch" class="flex flex-col gap-3 sm:flex-row">
+                    <label for="jobKeyword" class="sr-only">Kata kunci posisi</label>
+                    <input id="jobKeyword" type="search" placeholder="Kata kunci, mis. Marketing"
+                           class="w-full rounded-full border border-white/40 bg-white/10 px-5 py-3 text-base text-white placeholder:text-pink-200 transition duration-200 focus:border-white focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/60">
+                    <button type="submit"
+                            class="shrink-0 rounded-full bg-white px-6 py-3 font-semibold text-[#8B005D] transition duration-200 hover:bg-pink-100 active:scale-95">
+                        Job Search
+                    </button>
+                </form>
+                <p id="jobNote" class="mt-4 hidden text-sm text-pink-100" role="status"></p>
 
             </div>
 
-
-            <div class="min-h-[350px]">
-
-                <img
-                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
-                    alt="Tim profesional bekerja bersama"
-                    class="w-full h-full object-cover">
-
+            <div class="min-h-[320px]">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
+                     alt="Tim profesional bekerja bersama"
+                     class="h-full w-full object-cover">
             </div>
 
         </section>
 
     </main>
 
+    <!-- ================= FOOTER (sama di semua halaman) ================= -->
+    <footer class="text-white">
 
-    
-    <footer id="footer" class="bg-[#16708D] text-white">
-
-        <div class="max-w-7xl mx-auto px-6 py-14">
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- Tiga kolom informasi (seperti situs asli) -->
+        <div class="bg-[#16708D]">
+            <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
 
                 <div>
-
-                    <h3 class="text-xl font-bold mb-5">
-                        Berita tentang Nestlé
-                    </h3>
-
-                    <p class="text-blue-100 mb-5">
-                        Temukan informasi dan berita terbaru
-                        mengenai kegiatan Nestlé Indonesia.
+                    <h2 class="mb-4 text-xl font-bold">Berita tentang Nestlé</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Ikuti kabar dan siaran pers terbaru dari Nestlé Indonesia.
                     </p>
-
-                    <a href="#berita"
-                       class="underline hover:text-blue-200">
-                        Baca Selengkapnya
+                    <a href="index.html#berita"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Lihat berita terbaru →
                     </a>
-
                 </div>
 
-
                 <div>
-
-                    <h3 class="text-xl font-bold mb-5">
-                        Masalah Kepatuhan
-                    </h3>
-
-                    <p class="text-blue-100 mb-5">
-                        Pelajari informasi mengenai kebijakan
-                        dan kepatuhan perusahaan.
+                    <h2 class="mb-4 text-xl font-bold">Masalah Kepatuhan</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Pelajari cara melaporkan dugaan pelanggaran kebijakan
+                        perusahaan melalui saluran Speak Up.
                     </p>
-
-                    <a href="#about"
-                       class="underline hover:text-blue-200">
-                        Selengkapnya
-                    </a>
-
-                </div>
-
-
-                <div>
-
-                    <h3 class="text-xl font-bold mb-5">
-                        Hubungi Kami
-                    </h3>
-
-                    <p class="text-blue-100 mb-5">
-                        Hubungi Nestlé untuk mendapatkan
-                        informasi lebih lanjut.
-                    </p>
-
                     <a href="https://www.nestle.co.id/"
-                       class="underline hover:text-blue-200">
-                        Kunjungi Website
+                       target="_blank" rel="noopener"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Kunjungi situs resmi →
                     </a>
+                </div>
 
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Hubungi Kami</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Punya pertanyaan? Isi formulir di halaman Contact Us.
+                    </p>
+                    <a href="contact_us.html"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Buka formulir →
+                    </a>
                 </div>
 
             </div>
-
         </div>
 
+        <!-- Bagian bawah -->
+        <div class="bg-[#222222] text-gray-300">
+            <div class="mx-auto max-w-7xl px-6 py-12">
 
-       
-        <div class="bg-[#222222] text-gray-300 py-12">
+                <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-            <div class="max-w-7xl mx-auto px-6">
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-                    <div>
-
-                        <h3 class="text-2xl font-bold text-white mb-5">
-                            Nestlé
-                        </h3>
-
+                    <div class="sm:col-span-2">
+                        <span class="mb-5 inline-block rounded-md bg-white px-3 py-2">
+                            <img src="images/nestle-logo.png"
+                                 alt="Nestlé - Good food, Good life"
+                                 class="h-9 w-auto">
+                        </span>
                         <p class="max-w-md leading-relaxed">
-                            Good food, Good life. Menghadirkan
-                            makanan dan minuman berkualitas
+                            Menghadirkan makanan dan minuman berkualitas
                             untuk kehidupan yang lebih baik.
                         </p>
-
                     </div>
 
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Halaman</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li><a href="index.html" class="transition duration-200 hover:text-green-400">Home</a></li>
+                            <li><a href="biodata.html" class="transition duration-200 hover:text-green-400">Biodata</a></li>
+                            <li><a href="contact_us.html" class="transition duration-200 hover:text-green-400">Contact Us</a></li>
+                            <li><a href="posts.html" class="transition duration-200 hover:text-green-400">Posts</a></li>
+                            <li><a href="freepage.html" class="transition duration-200 hover:text-green-400">Free Content Page</a></li>
+                        </ul>
+                    </div>
 
                     <div>
-
-                        <h3 class="text-lg font-bold text-white mb-5">
-                            Informasi
-                        </h3>
-
-                        <div class="flex flex-col gap-3 text-sm">
-
-                            <a href="#about" class="hover:text-white">
-                                Tentang Nestlé
-                            </a>
-
-                            <a href="#produk" class="hover:text-white">
-                                Produk
-                            </a>
-
-                            <a href="#berita" class="hover:text-white">
-                                Berita
-                            </a>
-
-                            <a href="#sustainability"
-                               class="hover:text-white">
-                                Sustainability
-                            </a>
-
-                            <a href="#careers" class="hover:text-white">
-                                Careers
-                            </a>
-
-                        </div>
-
+                        <h2 class="mb-4 text-lg font-bold text-white">Tautan Kampus</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li>
+                                <a href="https://fti.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    FTI UNAI ↗
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    Website UNAI ↗
+                                </a>
+                            </li>
+                        </ul>
                     </div>
 
                 </div>
 
+                <hr class="my-10 border-gray-700">
 
-                <hr class="border-gray-700 my-10">
-
-
-                <div class="flex flex-col md:flex-row
-                            justify-between items-center gap-5">
-
-                    <p class="text-sm text-gray-400">
-                        © 2026 Nestlé Indonesia. All Rights Reserved.
+                <div class="flex flex-col items-start justify-between gap-4 text-sm md:flex-row md:items-center">
+                    <p class="text-gray-400">
+                        © 2026 Piersen Matthew George (2581033). Replika homepage Nestlé Indonesia
+                        untuk proyek akhir mata kuliah, bukan situs resmi Nestlé.
                     </p>
-
-                    <a href="#home"
-                       class="text-sm hover:text-white">
+                    <a href="#top" class="shrink-0 transition duration-200 hover:text-white">
                         Kembali ke Atas ↑
                     </a>
-
                 </div>
 
             </div>
-
         </div>
 
     </footer>
 
-
-    
-    <script>
-
-        // MOBILE MENU
-        const menuButton = document.getElementById("menuButton");
-        const mobileMenu = document.getElementById("mobileMenu");
-
-        menuButton.addEventListener("click", function () {
-
-            mobileMenu.classList.toggle("hidden");
-
-            menuButton.setAttribute(
-                "aria-expanded",
-                !mobileMenu.classList.contains("hidden")
-            );
-
-        });
+    <!-- Tombol kembali ke atas (muncul setelah scroll) -->
+    <button id="backToTop"
+            type="button"
+            tabindex="-1"
+            aria-label="Kembali ke atas"
+            class="pointer-events-none fixed bottom-5 right-5 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full bg-green-700 text-xl text-white opacity-0 shadow-lg transition duration-300 hover:bg-green-600 active:scale-90">
+        ↑
+    </button>
 
 
-        
-        document.querySelectorAll("#mobileMenu a").forEach(link => {
-
-            link.addEventListener("click", function () {
-
-                mobileMenu.classList.add("hidden");
-
-                menuButton.setAttribute("aria-expanded", "false");
-
-            });
-
-        });
-
-
-        
-        function changeSlide(number) {
-
-            const slide1 = document.getElementById("slide1");
-            const slide2 = document.getElementById("slide2");
-            const slideNumber = document.getElementById("slideNumber");
-
-            if (number === 1) {
-
-                slide1.classList.remove("hidden");
-                slide2.classList.add("hidden");
-
-                slideNumber.textContent = "01 / 02";
-
-            } else {
-
-                slide1.classList.add("hidden");
-                slide2.classList.remove("hidden");
-
-                slideNumber.textContent = "02 / 02";
-
-            }
-
-        }
-
-    </script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
 
 </body>
 </html>

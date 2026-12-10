@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Content Page: playlist lagu, rekomendasi film, galeri foto, video, mini game Tic Tac Toe, countdown Tahun Baru, dan penjelasan Tailwind CSS.">
+
+    <title>Free Content Page - Dari Kebun ke Meja</title>
+    <link rel="icon" type="image/png" href="images/nestle-icon.png">
+
+    <!-- Tailwind CSS (versi browser/CDN v4) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Gaya fokus keyboard untuk semua link & tombol -->
+    <style type="text/tailwindcss">
+        @layer base {
+            a:focus-visible,
+            button:focus-visible {
+                @apply outline-2 outline-offset-2 outline-green-500;
+            }
+        }
+    </style>
+</head>
+
+<body id="top" class="bg-white text-gray-800 antialiased">
+
+    <!-- ================= HEADER (sama di semua halaman) ================= -->
+    <header class="sticky top-0 z-50 bg-[#222222] text-white shadow-md">
+
+        <!-- Bar atas (seperti situs asli) -->
+        <div class="hidden border-b border-white/10 bg-black/30 text-xs text-gray-300 sm:block">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
+                <span>🌐 Indonesia</span>
+                <a href="contact_us.html"
+                   class="transition duration-200 hover:text-green-400">
+                    Kontak Kami
+                </a>
+            </div>
+        </div>
+
+        <!-- Logo + menu -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+
+            <a href="index.html"
+               class="rounded-md bg-white px-3 py-2 transition duration-200 hover:shadow-lg hover:shadow-black/30">
+                <img src="images/nestle-logo.png"
+                     alt="Nestlé - Good food, Good life"
+                     class="h-8 w-auto md:h-9">
+            </a>
+
+            <!-- Menu desktop / tablet -->
+            <nav aria-label="Menu utama" class="hidden items-center gap-1 text-sm md:flex">
+                <a href="index.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Home</a>
+                <a href="biodata.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+                <a href="contact_us.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Contact Us</a>
+                <a href="posts.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Posts</a>
+                <a href="freepage.html" aria-current="page" class="rounded-full bg-green-700 px-4 py-2 font-semibold text-white">Free Content Page</a>
+            </nav>
+
+            <!-- Tombol menu mobile -->
+            <button id="menuButton"
+                    type="button"
+                    class="rounded-lg p-2 text-2xl leading-none transition duration-200 hover:bg-white/10 active:scale-95 md:hidden"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                <span id="menuIcon" aria-hidden="true">☰</span>
+            </button>
+
+        </div>
+
+        <!-- Menu mobile: JS menukar class "hidden" <-> "flex" -->
+        <nav id="mobileMenu"
+             aria-label="Menu utama (mobile)"
+             class="hidden flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 text-base md:hidden">
+            <a href="index.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Home</a>
+            <a href="biodata.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+            <a href="contact_us.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Contact Us</a>
+            <a href="posts.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Posts</a>
+            <a href="freepage.html" aria-current="page" class="rounded-lg bg-green-700 px-3 py-3 font-semibold text-white">Free Content Page</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= BANNER ================= -->
+        <section class="relative overflow-hidden py-20 text-white md:py-28">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600"
+                 alt="Pemandangan alam pegunungan yang hijau"
+                 class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="relative mx-auto max-w-6xl px-6">
+                <p class="mb-4 font-semibold text-green-300">FREE CONTENT PAGE</p>
+                <h1 class="mb-5 text-3xl font-bold md:text-5xl">Ruang Kreatif &amp; Cerita</h1>
+                <p class="max-w-2xl text-lg leading-relaxed text-gray-100">
+                    Kumpulan 3 lagu pilihan, 3 rekomendasi film, galeri foto kenangan, video band,
+                    mini game Tic Tac Toe, hingga hitung mundur menuju Tahun Baru 2027.
+                </p>
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <a href="#musik"
+                       class="rounded-full bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 active:scale-95">
+                        3 Lagu Pilihan ♪
+                    </a>
+                    <a href="#film"
+                       class="rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">
+                        3 Rekomendasi Film
+                    </a>
+                    <a href="#galeri"
+                       class="rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">
+                        Galeri Foto
+                    </a>
+                    <a href="#video"
+                       class="rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">
+                        Video
+                    </a>
+                    <a href="#minigame"
+                       class="rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">
+                        Tic Tac Toe
+                    </a>
+                    <a href="#countdown"
+                       class="rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-white hover:text-gray-900 active:scale-95">
+                        Countdown 2027
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= QUOTE & COUNTDOWN TAHUN BARU ================= -->
+        <section id="countdown" class="scroll-mt-24 bg-[#16708D] py-12 text-white md:py-16">
+            <div class="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:items-stretch">
+
+                <!-- 1 Kotak Quote -->
+                <div class="flex flex-col justify-center rounded-2xl bg-[#222222] p-6 shadow-md ring-1 ring-white/15 md:p-8">
+                    <p class="mb-2 text-xs font-semibold tracking-widest text-green-400 uppercase">Quote</p>
+                    <div class="text-4xl leading-none text-green-400" aria-hidden="true">“</div>
+                    <blockquote class="my-2 text-2xl font-bold tracking-wide text-white md:text-3xl">
+                        by any means necesarry
+                    </blockquote>
+                    <p class="mt-2 text-sm text-gray-300">— Personal Motto</p>
+                </div>
+
+                <!-- Countdown 31 Desember 2026 -->
+                <div class="flex flex-col justify-between rounded-2xl bg-white/10 p-6 ring-1 ring-white/20 md:p-8 lg:col-span-2">
+                    <div>
+                        <p class="mb-2 text-xs font-semibold tracking-widest text-green-300 uppercase">NEW YEAR COUNTDOWN</p>
+                        <h2 class="mb-2 text-2xl font-bold md:text-3xl">Menuju 31 Desember 2026 &amp; Tahun Baru 2027</h2>
+                        <p id="cdMessage" class="mb-6 text-sm text-blue-100">
+                            Hitung mundur otomatis sampai pergantian malam Tahun Baru (31 Desember 2026, 23:59:59).
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" aria-live="polite">
+                        <div class="rounded-xl bg-black/25 p-4 text-center ring-1 ring-white/15">
+                            <p id="cdDays" class="text-3xl font-black tabular-nums md:text-4xl">00</p>
+                            <p class="mt-1 text-xs font-semibold tracking-wider text-blue-100 uppercase">Hari</p>
+                        </div>
+                        <div class="rounded-xl bg-black/25 p-4 text-center ring-1 ring-white/15">
+                            <p id="cdHours" class="text-3xl font-black tabular-nums md:text-4xl">00</p>
+                            <p class="mt-1 text-xs font-semibold tracking-wider text-blue-100 uppercase">Jam</p>
+                        </div>
+                        <div class="rounded-xl bg-black/25 p-4 text-center ring-1 ring-white/15">
+                            <p id="cdMinutes" class="text-3xl font-black tabular-nums md:text-4xl">00</p>
+                            <p class="mt-1 text-xs font-semibold tracking-wider text-blue-100 uppercase">Menit</p>
+                        </div>
+                        <div class="rounded-xl bg-green-700/80 p-4 text-center ring-1 ring-green-300/40">
+                            <p id="cdSeconds" class="text-3xl font-black tabular-nums md:text-4xl">00</p>
+                            <p class="mt-1 text-xs font-semibold tracking-wider text-green-100 uppercase">Detik</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= PLAYLIST 3 LAGU PILIHAN ================= -->
+        <section id="musik" class="scroll-mt-24 bg-[#F4F5F1] py-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+
+                <div class="mb-10 max-w-2xl">
+                    <p class="mb-3 font-semibold text-green-700">MUSIK PILIHAN</p>
+                    <h2 class="mb-3 text-3xl font-bold md:text-4xl">3 Lagu yang Bisa Didengarkan</h2>
+                    <p class="text-gray-600">
+                        Tiga lagu favorit yang dapat langsung diputar di halaman ini. Tekan tombol putar
+                        pada salah satu lagu untuk mulai mendengarkan.
+                    </p>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- Lagu 1 -->
+                    <article data-music-card
+                             class="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6">
+                        <div>
+                            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                                <span class="rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">Lagu 01</span>
+                                <span data-music-status class="hidden rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">Sedang diputar ♪</span>
+                                <span class="rounded-full bg-[#16708D]/10 px-3 py-1 text-xs font-medium text-[#16708D]">Pop · Indonesia</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Romansa ke Masa Depan</h3>
+                            <p class="mb-3 text-sm font-medium text-gray-500">Glenn Fredly</p>
+                            <p class="text-sm leading-relaxed text-gray-600">
+                                Lagu penuh kehangatan dan optimisme yang cocok menemani waktu belajar maupun bersantai bersama keluarga.
+                            </p>
+                        </div>
+                        <div class="mt-5 rounded-xl bg-[#F4F5F1] p-3">
+                            <audio controls preload="metadata" data-music-player class="w-full max-w-full" aria-label="Putar Romansa ke Masa Depan oleh Glenn Fredly">
+                                <source src="audio/romansa-ke-masa-depan.mp3" type="audio/mpeg">
+                                Browser Anda tidak mendukung pemutar audio HTML5.
+                            </audio>
+                        </div>
+                    </article>
+
+                    <!-- Lagu 2 -->
+                    <article data-music-card
+                             class="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6">
+                        <div>
+                            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                                <span class="rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">Lagu 02</span>
+                                <span data-music-status class="hidden rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">Sedang diputar ♪</span>
+                                <span class="rounded-full bg-[#16708D]/10 px-3 py-1 text-xs font-medium text-[#16708D]">Klasik · Romantis</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">How Deep Is Your Love</h3>
+                            <p class="mb-3 text-sm font-medium text-gray-500">Bee Gees</p>
+                            <p class="text-sm leading-relaxed text-gray-600">
+                                Harmoni klasik yang lembut dan menenangkan, pas untuk menjaga suasana hati tetap fokus dan nyaman.
+                            </p>
+                        </div>
+                        <div class="mt-5 rounded-xl bg-[#F4F5F1] p-3">
+                            <audio controls preload="metadata" data-music-player class="w-full max-w-full" aria-label="Putar How Deep Is Your Love oleh Bee Gees">
+                                <source src="audio/how-deep-is-your-love.mp3" type="audio/mpeg">
+                                Browser Anda tidak mendukung pemutar audio HTML5.
+                            </audio>
+                        </div>
+                    </article>
+
+                    <!-- Lagu 3 -->
+                    <article data-music-card
+                             class="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 md:col-span-2 lg:col-span-1">
+                        <div>
+                            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                                <span class="rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">Lagu 03</span>
+                                <span data-music-status class="hidden rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">Sedang diputar ♪</span>
+                                <span class="rounded-full bg-[#16708D]/10 px-3 py-1 text-xs font-medium text-[#16708D]">Pop · Akustik</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Hanya Untuk-Mu</h3>
+                            <p class="mb-3 text-sm font-medium text-gray-500">Ten 2 Five</p>
+                            <p class="text-sm leading-relaxed text-gray-600">
+                                Petikan gitar akustik yang manis dan syahdu—lagu favorit untuk melepas penat di sore hari.
+                            </p>
+                        </div>
+                        <div class="mt-5 rounded-xl bg-[#F4F5F1] p-3">
+                            <audio controls preload="metadata" data-music-player class="w-full max-w-full" aria-label="Putar Hanya Untuk-Mu oleh Ten 2 Five">
+                                <source src="audio/hanya-untuk-mu.mp3" type="audio/mpeg">
+                                Browser Anda tidak mendukung pemutar audio HTML5.
+                            </audio>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= 3 REKOMENDASI FILM ================= -->
+        <section id="film" class="scroll-mt-24 bg-white py-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+
+                <div class="mb-10 max-w-2xl">
+                    <p class="mb-3 font-semibold text-green-700">TONTONAN PILIHAN</p>
+                    <h2 class="mb-3 text-3xl font-bold md:text-4xl">3 Rekomendasi Film yang Wajib Ditonton</h2>
+                    <p class="text-gray-600">
+                        Sesuai hobi menonton film di halaman biodata, berikut tiga film romantis dan musikal
+                        pilihan yang layak masuk daftar tontonan akhir pekan.
+                    </p>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- Film 1 -->
+                    <article class="group flex flex-col overflow-hidden rounded-2xl bg-[#F4F5F1] shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                        <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-900">
+                            <img src="images/film-serendipity.jpg"
+                                 alt="Poster film Serendipity (2001)"
+                                 class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">01 · 2001</span>
+                            <span class="absolute top-3 right-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-yellow-300">★ 6.8 IMDb</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <p class="mb-2 text-xs font-semibold tracking-wide text-[#16708D] uppercase">Romantis · Komedi</p>
+                            <h3 class="mb-1 text-xl font-bold text-gray-900">Serendipity</h3>
+                            <p class="mb-3 text-sm text-gray-500">Sutradara: Peter Chelsom</p>
+                            <p class="mb-5 flex-1 text-sm leading-relaxed text-gray-600">
+                                Jonathan dan Sara bertemu secara tak sengaja di New York dan menyerahkan pertemuan
+                                kembali mereka kepada takdir. Film klasik yang hangat, manis, dan penuh kejutan.
+                            </p>
+                            <a href="https://www.imdb.com/title/tt0240890/"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex w-fit items-center gap-1 rounded-full bg-green-700 px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 active:scale-95">
+                                Lihat di IMDb ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Film 2 -->
+                    <article class="group flex flex-col overflow-hidden rounded-2xl bg-[#F4F5F1] shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                        <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-900">
+                            <img src="images/film-rainy-day-ny.jpg"
+                                 alt="Poster film A Rainy Day in New York (2019)"
+                                 class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">02 · 2019</span>
+                            <span class="absolute top-3 right-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-yellow-300">★ 6.4 IMDb</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <p class="mb-2 text-xs font-semibold tracking-wide text-[#16708D] uppercase">Romantis · Komedi</p>
+                            <h3 class="mb-1 text-xl font-bold text-gray-900">A Rainy Day in New York</h3>
+                            <p class="mb-3 text-sm text-gray-500">Sutradara: Woody Allen</p>
+                            <p class="mb-5 flex-1 text-sm leading-relaxed text-gray-600">
+                                Sepasang mahasiswa menghabiskan akhir pekan di New York saat hujan turun dan rencana
+                                mereka berubah menjadi rangkaian pertemuan tak terduga dengan suasana kota yang sinematik.
+                            </p>
+                            <a href="https://www.imdb.com/title/tt7139936/"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex w-fit items-center gap-1 rounded-full bg-green-700 px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 active:scale-95">
+                                Lihat di IMDb ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Film 3 -->
+                    <article class="group flex flex-col overflow-hidden rounded-2xl bg-[#F4F5F1] shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg md:col-span-2 lg:col-span-1">
+                        <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-900">
+                            <img src="images/film-la-la-land.jpg"
+                                 alt="Poster film La La Land (2016)"
+                                 class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">03 · 2016</span>
+                            <span class="absolute top-3 right-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-yellow-300">★ 8.0 IMDb</span>
+                        </div>
+                        <div class="flex flex-1 flex-col p-6">
+                            <p class="mb-2 text-xs font-semibold tracking-wide text-[#16708D] uppercase">Musikal · Romantis · Drama</p>
+                            <h3 class="mb-1 text-xl font-bold text-gray-900">La La Land</h3>
+                            <p class="mb-3 text-sm text-gray-500">Sutradara: Damien Chazelle</p>
+                            <p class="mb-5 flex-1 text-sm leading-relaxed text-gray-600">
+                                Kisah Mia dan Sebastian dalam mengejar mimpi di Los Angeles, memadukan musik jazz,
+                                visual penuh warna, dan pesan mendalam tentang ambisi serta pengorbanan.
+                            </p>
+                            <a href="https://www.imdb.com/title/tt3783958/"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex w-fit items-center gap-1 rounded-full bg-green-700 px-4 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 active:scale-95">
+                                Lihat di IMDb ↗
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= GALERI FOTO PRIBADI (6 FOTO BERURUTAN) ================= -->
+        <section id="galeri" class="scroll-mt-24 bg-[#F4F5F1] py-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+
+                <div class="mb-8 max-w-2xl">
+                    <p class="mb-3 font-semibold text-green-700">GALERI KENANGAN</p>
+                    <h2 class="mb-3 text-3xl font-bold md:text-4xl">Galeri</h2>
+                    <p class="text-gray-600">Klik foto mana saja untuk melihat tampilan lebih besar.</p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <button type="button" data-gallery-item
+                            data-src="images/galeri-1.jpeg"
+                            data-caption="Count on me"
+                            class="group relative overflow-hidden rounded-2xl bg-gray-900 text-left shadow-sm ring-1 ring-black/5">
+                        <img src="images/galeri-1.jpeg" alt="Count on me"
+                             class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">01 · Count on me</span>
+                    </button>
+
+                    <button type="button" data-gallery-item
+                            data-src="images/galeri-2.jpg"
+                            data-caption="Broski with delicious food"
+                            class="group relative overflow-hidden rounded-2xl bg-gray-900 text-left shadow-sm ring-1 ring-black/5">
+                        <img src="images/galeri-2.jpg" alt="Broski with delicious food"
+                             class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">02 · Broski with delicious food</span>
+                    </button>
+
+                    <button type="button" data-gallery-item
+                            data-src="images/galeri-3.jpeg"
+                            data-caption="White lily"
+                            class="group relative overflow-hidden rounded-2xl bg-gray-900 text-left shadow-sm ring-1 ring-black/5">
+                        <img src="images/galeri-3.jpeg" alt="White lily"
+                             class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">03 · White lily</span>
+                    </button>
+
+                    <button type="button" data-gallery-item
+                            data-src="images/galeri-4.jpeg"
+                            data-caption="Miss the moment"
+                            class="group relative overflow-hidden rounded-2xl bg-gray-900 text-left shadow-sm ring-1 ring-black/5">
+                        <img src="images/galeri-4.jpeg" alt="Miss the moment"
+                             class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">04 · Miss the moment</span>
+                    </button>
+
+                    <button type="button" data-gallery-item
+                            data-src="images/galeri-5.jpeg"
+                            data-caption="BBAL"
+                            class="group relative overflow-hidden rounded-2xl bg-gray-900 text-left shadow-sm ring-1 ring-black/5">
+                        <img src="images/galeri-5.jpeg" alt="BBAL"
+                             class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">05 · BBAL</span>
+                    </button>
+
+                    <button type="button" data-gallery-item
+                            data-src="images/galeri-6.jpeg"
+                            data-caption="Almost is never enough"
+                            class="group relative overflow-hidden rounded-2xl bg-gray-900 text-left shadow-sm ring-1 ring-black/5">
+                        <img src="images/galeri-6.jpeg" alt="Almost is never enough"
+                             class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+                        <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">06 · Almost is never enough</span>
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Lightbox galeri (elemen <dialog> bawaan HTML) -->
+        <dialog id="lightbox"
+                aria-label="Tampilan foto besar"
+                class="m-auto w-[92vw] max-w-4xl overflow-visible bg-transparent p-0 backdrop:bg-black/85">
+            <figure class="overflow-hidden rounded-2xl bg-white">
+                <img id="lightboxImage"
+                     src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                     alt=""
+                     class="max-h-[65vh] w-full bg-black object-contain">
+                <figcaption class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <span id="lightboxCaption" class="text-gray-700"></span>
+                    <span class="flex shrink-0 gap-2">
+                        <button id="lightboxPrev" type="button" aria-label="Foto sebelumnya"
+                                class="rounded-full border border-gray-300 px-4 py-2 transition duration-200 hover:bg-gray-100 active:scale-95">←</button>
+                        <button id="lightboxNext" type="button" aria-label="Foto berikutnya"
+                                class="rounded-full border border-gray-300 px-4 py-2 transition duration-200 hover:bg-gray-100 active:scale-95">→</button>
+                        <button id="lightboxClose" type="button"
+                                class="rounded-full bg-green-700 px-4 py-2 font-semibold text-white transition duration-200 hover:bg-green-600 active:scale-95">Tutup</button>
+                    </span>
+                </figcaption>
+            </figure>
+        </dialog>
+
+
+        <!-- ================= VIDEO DI TENGAH ================= -->
+        <section id="video" class="scroll-mt-24 bg-white py-16">
+            <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+
+                <p class="mb-3 font-semibold text-green-700">MOMEN MUSIK</p>
+                <h2 class="mb-8 text-3xl font-bold md:text-4xl">Video Pilihan</h2>
+
+                <figure class="mx-auto overflow-hidden rounded-2xl bg-[#F4F5F1] p-4 shadow-sm ring-1 ring-black/5 sm:p-6">
+                    <video controls preload="metadata" playsinline
+                           class="mx-auto max-h-[520px] w-full rounded-xl bg-black shadow-md">
+                        <source src="video/kangen-ngeband.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutar video HTML5.
+                    </video>
+                    <figcaption class="mt-4 text-lg font-bold text-gray-900">
+                        Kangen ngeband
+                    </figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+
+        <!-- ================= MINI GAME: TIC TAC TOE ================= -->
+        <section id="minigame" class="scroll-mt-24 bg-[#F4F5F1] py-16">
+            <div class="mx-auto max-w-xl px-4 text-center sm:px-6">
+
+                <p class="mb-3 font-semibold text-green-700">MINI GAME INTERAKTIF</p>
+                <h2 class="mb-3 text-3xl font-bold md:text-4xl">Tic Tac Toe</h2>
+                <p class="mb-8 text-gray-600">
+                    Bermain santai langsung di halaman ini — pilih mode melawan komputer atau bermain berdua.
+                </p>
+
+                <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
+
+                    <!-- Papan Skor -->
+                    <div class="mb-6 grid grid-cols-3 gap-3 text-center">
+                        <div class="rounded-xl bg-green-50 p-3 ring-1 ring-green-200">
+                            <p class="text-xs font-semibold text-green-800">Skor X</p>
+                            <p id="tttScoreX" class="mt-1 text-2xl font-black text-green-700">0</p>
+                        </div>
+                        <div class="rounded-xl bg-gray-100 p-3 ring-1 ring-gray-200">
+                            <p class="text-xs font-semibold text-gray-600">Seri</p>
+                            <p id="tttScoreDraw" class="mt-1 text-2xl font-black text-gray-800">0</p>
+                        </div>
+                        <div class="rounded-xl bg-[#16708D]/10 p-3 ring-1 ring-[#16708D]/20">
+                            <p class="text-xs font-semibold text-[#16708D]">Skor O</p>
+                            <p id="tttScoreO" class="mt-1 text-2xl font-black text-[#16708D]">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Status Giliran -->
+                    <p id="tttStatus" class="mb-5 text-lg font-bold text-gray-900" role="status">
+                        Giliran: Pemain X
+                    </p>
+
+                    <!-- Grid 3x3 -->
+                    <div class="mx-auto grid max-w-[300px] grid-cols-3 gap-3 rounded-2xl bg-[#F4F5F1] p-3 ring-1 ring-black/5"
+                         role="grid" aria-label="Papan permainan Tic Tac Toe">
+                        <button type="button" data-ttt-cell aria-label="Kotak 1"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 2"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 3"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 4"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 5"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 6"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 7"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 8"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                        <button type="button" data-ttt-cell aria-label="Kotak 9"
+                                class="flex aspect-square items-center justify-center rounded-xl bg-white text-4xl font-black shadow-sm ring-1 ring-black/5 transition duration-200 hover:bg-green-50 active:scale-95 disabled:cursor-default"></button>
+                    </div>
+
+                    <!-- Kontrol Permainan -->
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <button id="tttReset" type="button"
+                                class="rounded-full bg-green-700 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 active:scale-95">
+                            Main Lagi
+                        </button>
+                        <button id="tttModeToggle" type="button"
+                                class="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition duration-200 hover:bg-gray-100 active:scale-95">
+                            Mode: Lawan Komputer
+                        </button>
+                        <button id="tttResetScore" type="button"
+                                class="rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition duration-200 hover:bg-gray-100 active:scale-95">
+                            Reset Skor
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= DI BALIK LAYAR & PENJELASAN TAILWIND CSS ================= -->
+        <section id="tailwind-docs" class="scroll-mt-24 bg-[#222222] py-16 text-white md:py-20">
+            <div class="mx-auto max-w-6xl px-6">
+
+                <p class="mb-4 font-semibold text-green-400">DI BALIK LAYAR</p>
+                <h2 class="mb-10 text-3xl font-bold md:text-4xl">Bagaimana Website Ini Dibuat</h2>
+
+                <ol class="relative mb-16 space-y-10 border-l-2 border-green-700 pl-8">
+                    <li class="relative">
+                        <span class="absolute -left-[43px] flex h-7 w-7 items-center justify-center rounded-full bg-green-700 text-sm font-bold">1</span>
+                        <h3 class="mb-2 text-xl font-bold">Memilih website</h3>
+                        <p class="text-gray-300">Homepage Nestlé Indonesia (<code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">https://www.nestle.co.id/</code>) dipilih dan disetujui sebagai dasar proyek.</p>
+                    </li>
+                    <li class="relative">
+                        <span class="absolute -left-[43px] flex h-7 w-7 items-center justify-center rounded-full bg-green-700 text-sm font-bold">2</span>
+                        <h3 class="mb-2 text-xl font-bold">Membedah homepage asli</h3>
+                        <p class="text-gray-300">Mencatat urutan section, warna (<code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">#222222</code>, <code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">#16708D</code>, <code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">#F4F5F1</code>, <code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">green-700</code>), tipografi, dan jarak antarelemen.</p>
+                    </li>
+                    <li class="relative">
+                        <span class="absolute -left-[43px] flex h-7 w-7 items-center justify-center rounded-full bg-green-700 text-sm font-bold">3</span>
+                        <h3 class="mb-2 text-xl font-bold">Membangun dengan Tailwind CSS v4 (Mobile-First)</h3>
+                        <p class="text-gray-300">Menggunakan Tailwind CSS v4 CDN (<code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">@tailwindcss/browser@4</code>) dimulai dari ukuran layar ponsel (360–390 px), lalu ditingkatkan ke tablet dan desktop menggunakan prefix responsif.</p>
+                    </li>
+                    <li class="relative">
+                        <span class="absolute -left-[43px] flex h-7 w-7 items-center justify-center rounded-full bg-green-700 text-sm font-bold">4</span>
+                        <h3 class="mb-2 text-xl font-bold">Menambah interaktivitas JavaScript</h3>
+                        <p class="text-gray-300">Menu mobile, slider hero, filter produk, validasi formulir Contact Us, Fetch API Posts #33, pemutar musik MP3, lightbox galeri, countdown, dan mini game Tic Tac Toe.</p>
+                    </li>
+                    <li class="relative">
+                        <span class="absolute -left-[43px] flex h-7 w-7 items-center justify-center rounded-full bg-green-700 text-sm font-bold">5</span>
+                        <h3 class="mb-2 text-xl font-bold">Deploy ke Vercel + domain sendiri</h3>
+                        <p class="text-gray-300">Kode disimpan di GitHub (<code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">2581033-piersen-nestleindonesia</code>) dan dipublikasikan melalui Vercel di <code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">2581033-piersen-nestleindonesia.vercel.app</code> serta custom domain <code class="rounded bg-white/10 px-1.5 py-0.5 text-sm">piere.web.id</code>.</p>
+                    </li>
+                </ol>
+
+                <!-- Penjelasan Class Tailwind & Responsive Prefix + Catatan Pengujian -->
+                <div class="grid gap-6 md:grid-cols-2">
+
+                    <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/15">
+                        <h3 class="mb-4 text-xl font-bold text-green-400">Penjelasan Class Tailwind &amp; Prefix Responsif</h3>
+                        <ul class="space-y-3 text-sm leading-relaxed text-gray-300">
+                            <li>
+                                <strong class="text-white">Layout &amp; Container:</strong>
+                                <code class="rounded bg-white/10 px-1.5 py-0.5">flex</code>, <code class="rounded bg-white/10 px-1.5 py-0.5">grid</code>, <code class="rounded bg-white/10 px-1.5 py-0.5">mx-auto max-w-7xl</code>, dan <code class="rounded bg-white/10 px-1.5 py-0.5">gap-6</code> mengatur tata letak yang rapi tanpa meluber ke samping.
+                            </li>
+                            <li>
+                                <strong class="text-white">Prefix Responsif (Mobile-First):</strong>
+                                Tanpa prefix berlaku untuk layar ponsel (&lt;640 px, mis. 1 kolom pada <code class="rounded bg-white/10 px-1.5 py-0.5">grid</code>); <code class="rounded bg-white/10 px-1.5 py-0.5">sm:</code> aktif mulai ≥640 px (2 kolom galeri/bar atas); <code class="rounded bg-white/10 px-1.5 py-0.5">md:</code> mulai ≥768 px (navigasi desktop tampil, tombol hamburger <code class="rounded bg-white/10 px-1.5 py-0.5">md:hidden</code> disembunyikan, form 2 kolom); <code class="rounded bg-white/10 px-1.5 py-0.5">lg:</code> mulai ≥1024 px (kartu 3–4 kolom).
+                            </li>
+                            <li>
+                                <strong class="text-white">Interaktivitas &amp; Aksesibilitas:</strong>
+                                <code class="rounded bg-white/10 px-1.5 py-0.5">hover:</code>, <code class="rounded bg-white/10 px-1.5 py-0.5">focus:ring-4</code>, <code class="rounded bg-white/10 px-1.5 py-0.5">active:scale-95</code>, <code class="rounded bg-white/10 px-1.5 py-0.5">transition duration-200</code>, serta <code class="rounded bg-white/10 px-1.5 py-0.5">has-checked:</code> untuk gaya tombol radio yang dipilih.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/15">
+                        <h3 class="mb-4 text-xl font-bold text-green-400">Catatan Pengujian &amp; Tautan Proyek</h3>
+                        <ul class="space-y-3 text-sm leading-relaxed text-gray-300">
+                            <li>
+                                <strong class="text-white">Uji Responsif:</strong> Diuji pada lebar ponsel (~360–390 px) dan desktop (1280 px): navigasi mudah dibuka, teks terbaca tanpa zoom, dan tidak ada *horizontal overflow*.
+                            </li>
+                            <li>
+                                <strong class="text-white">Uji Fitur Interaktif:</strong> Form Contact Us memvalidasi isian kosong, email, serta telepon angka ≥10 digit lalu mereset form; halaman Posts mengambil data <code class="rounded bg-white/10 px-1.5 py-0.5">/posts/33</code> sesuai 2 digit terakhir NIM <code class="rounded bg-white/10 px-1.5 py-0.5">2581033</code>.
+                            </li>
+                            <li>
+                                <strong class="text-white">Tautan Konsisten:</strong>
+                                GitHub: <a href="https://github.com/piersen-beep/2581033-piersen-nestleindonesia" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-white">2581033-piersen-nestleindonesia</a> ·
+                                Vercel: <a href="https://2581033-piersen-nestleindonesia.vercel.app" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-white">2581033-piersen-nestleindonesia.vercel.app</a> ·
+                                Custom Domain: <a href="https://piere.web.id" target="_blank" rel="noopener noreferrer" class="text-green-300 underline hover:text-white">piere.web.id</a>.
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= PETA LOKASI ================= -->
+        <section class="bg-white py-16">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+
+                <h2 class="mb-4 text-3xl font-bold md:text-4xl">Lokasi Nestlé Indonesia</h2>
+                <p class="mb-8 max-w-2xl text-gray-600">Peta interaktif dari Google Maps.</p>
+
+                <div class="overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5">
+                    <iframe src="https://www.google.com/maps?q=Nestl%C3%A9%20Indonesia%20Jakarta&amp;output=embed"
+                            title="Peta lokasi Nestlé Indonesia di Jakarta"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="aspect-[4/3] w-full border-0 md:aspect-video"></iframe>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER (sama di semua halaman) ================= -->
+    <footer class="text-white">
+
+        <!-- Tiga kolom informasi (seperti situs asli) -->
+        <div class="bg-[#16708D]">
+            <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Berita tentang Nestlé</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Ikuti kabar dan siaran pers terbaru dari Nestlé Indonesia.
+                    </p>
+                    <a href="index.html#berita"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Lihat berita terbaru →
+                    </a>
+                </div>
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Masalah Kepatuhan</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Pelajari cara melaporkan dugaan pelanggaran kebijakan
+                        perusahaan melalui saluran Speak Up.
+                    </p>
+                    <a href="https://www.nestle.co.id/"
+                       target="_blank" rel="noopener"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Kunjungi situs resmi →
+                    </a>
+                </div>
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Hubungi Kami</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Punya pertanyaan? Isi formulir di halaman Contact Us.
+                    </p>
+                    <a href="contact_us.html"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Buka formulir →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bagian bawah -->
+        <div class="bg-[#222222] text-gray-300">
+            <div class="mx-auto max-w-7xl px-6 py-12">
+
+                <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <div class="sm:col-span-2">
+                        <span class="mb-5 inline-block rounded-md bg-white px-3 py-2">
+                            <img src="images/nestle-logo.png"
+                                 alt="Nestlé - Good food, Good life"
+                                 class="h-9 w-auto">
+                        </span>
+                        <p class="max-w-md leading-relaxed">
+                            Menghadirkan makanan dan minuman berkualitas
+                            untuk kehidupan yang lebih baik.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Halaman</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li><a href="index.html" class="transition duration-200 hover:text-green-400">Home</a></li>
+                            <li><a href="biodata.html" class="transition duration-200 hover:text-green-400">Biodata</a></li>
+                            <li><a href="contact_us.html" class="transition duration-200 hover:text-green-400">Contact Us</a></li>
+                            <li><a href="posts.html" class="transition duration-200 hover:text-green-400">Posts</a></li>
+                            <li><a href="freepage.html" class="transition duration-200 hover:text-green-400">Free Content Page</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Tautan Kampus</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li>
+                                <a href="https://fti.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    FTI UNAI ↗
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    Website UNAI ↗
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <hr class="my-10 border-gray-700">
+
+                <div class="flex flex-col items-start justify-between gap-4 text-sm md:flex-row md:items-center">
+                    <p class="text-gray-400">
+                        © 2026 Piersen Matthew George (2581033). Replika homepage Nestlé Indonesia
+                        untuk proyek akhir mata kuliah, bukan situs resmi Nestlé.
+                    </p>
+                    <a href="#top" class="shrink-0 transition duration-200 hover:text-white">
+                        Kembali ke Atas ↑
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Tombol kembali ke atas (muncul setelah scroll) -->
+    <button id="backToTop"
+            type="button"
+            tabindex="-1"
+            aria-label="Kembali ke atas"
+            class="pointer-events-none fixed bottom-5 right-5 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full bg-green-700 text-xl text-white opacity-0 shadow-lg transition duration-300 hover:bg-green-600 active:scale-90">
+        ↑
+    </button>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/freepage-extras.js"></script>
+
+</body>
+</html>

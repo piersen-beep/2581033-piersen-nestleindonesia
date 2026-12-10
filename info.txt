@@ -1,0 +1,41 @@
+FINAL PROJECT - RESPONSIVE WEBSITE WITH TAILWIND CSS
+Nama : Piersen Matthew George
+NIM  : 2581033
+
+============================================================
+1. PROJECT LINKS (CONSISTENT DEPLOYMENT & REPOSITORY)
+============================================================
+GitHub Repository URL          : https://github.com/piersen-beep/2581033-piersen-nestleindonesia
+Live Vercel URL                : https://2581033-piersen-nestleindonesia.vercel.app
+Custom Domain                  : https://piere.web.id (piere.web.id -> mapped to Vercel deployment above)
+Approved Original Homepage URL : https://www.nestle.co.id/
+
+Note on URL consistency:
+Both https://piere.web.id and https://2581033-piersen-nestleindonesia.vercel.app point to the exact same Vercel deployment from the GitHub repository above.
+
+============================================================
+2. TAILWIND CSS INTEGRATION & RESPONSIVE EXPLANATION
+============================================================
+- Setup: Tailwind CSS v4 Browser CDN (@tailwindcss/browser@4) loaded in the <head> of all 5 HTML pages, with @layer base focus-visible outline styling.
+- Mobile-First Layout Utilities:
+  * Base classes without prefix target mobile screens (<640px), e.g., single-column grids, stacked flex-col navigation in #mobileMenu, full-width w-full inputs/buttons, and px-4/px-5 spacing.
+  * sm: (>=640px): reveals the top utility bar (hidden sm:block), switches grids to 2 columns (sm:grid-cols-2), and aligns form action buttons horizontally (sm:flex-row).
+  * md: (>=768px): switches to desktop horizontal navigation (hidden md:flex) while hiding the mobile hamburger button (md:hidden), expands forms and sections to 2-3 columns (md:grid-cols-2, md:grid-cols-3), and increases hero/heading typography (md:text-5xl).
+  * lg: (>=1024px): expands product grid to 5 columns (lg:grid-cols-5), Contact Us layout to 2+1 sidebar (lg:grid-cols-3 + lg:col-span-2), and Free Content Page cards to 3 columns (lg:grid-cols-3).
+- Interactive State Utilities:
+  * hover:, focus:border-green-700, focus:ring-4, active:scale-95, has-checked: for styled radio cards, and transition duration-200 / duration-300 / duration-500.
+
+============================================================
+3. TESTING NOTES & EVIDENCE SUMMARY
+============================================================
+- Responsive & Layout Check (360-390px mobile, 768px tablet, 1280px desktop):
+  * Verified all 5 pages (index.html, biodata.html, contact_us.html, posts.html, freepage.html) render without horizontal overflow and remain readable without zooming.
+  * Verified mobile hamburger menu opens/closes cleanly and links to all 5 pages.
+- Interactive Feature Check:
+  * Home (index.html): 4-slide hero carousel, category product filter, and FTI UNAI / UNAI Website external links tested.
+  * Contact Us (contact_us.html): Tested missing fields, invalid email format, non-numeric / <10-digit phone number (error messages shown), and valid sample input (truthful demonstration message shown + form cleared).
+  * Posts (posts.html): Verified Fetch API retrieves Post ID 33 from https://jsonplaceholder.typicode.com/posts/33 (last 2 digits of NIM 2581033) with loading state and error fallback.
+  * Free Content Page (freepage.html): Verified 6 gallery photos + captions + lightbox, 3 local MP3 players (single active playback), 3 movie recommendation cards, centered video ("Kangen ngeband"), quote box ("by any means necesarry"), New Year countdown to Dec 31, 2026, and Tic Tac Toe mini-game.
+- Code Validation:
+  * All 5 HTML files verified for balanced tags, unique IDs, and valid local asset paths.
+  * All JavaScript files verified syntax-clean with `node --check`.

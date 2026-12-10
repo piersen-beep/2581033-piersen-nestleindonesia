@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulir registrasi mahasiswa (demonstrasi) dengan validasi JavaScript.">
+
+    <title>Contact Us - Nestlé Indonesia (Proyek Akhir)</title>
+    <link rel="icon" type="image/png" href="images/nestle-icon.png">
+
+    <!-- Tailwind CSS (versi browser/CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Gaya fokus keyboard untuk semua link & tombol -->
+    <style type="text/tailwindcss">
+        @layer base {
+            a:focus-visible,
+            button:focus-visible {
+                @apply outline-2 outline-offset-2 outline-green-500;
+            }
+        }
+    </style>
+</head>
+
+<body id="top" class="bg-white text-gray-800 antialiased">
+
+    <!-- ================= HEADER (sama di semua halaman) ================= -->
+    <header class="sticky top-0 z-50 bg-[#222222] text-white shadow-md">
+
+        <!-- Bar atas (seperti situs asli) -->
+        <div class="hidden border-b border-white/10 bg-black/30 text-xs text-gray-300 sm:block">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
+                <span>🌐 Indonesia</span>
+                <a href="contact_us.html"
+                   class="transition duration-200 hover:text-green-400">
+                    Kontak Kami
+                </a>
+            </div>
+        </div>
+
+        <!-- Logo + menu -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+
+            <a href="index.html"
+               class="rounded-md bg-white px-3 py-2 transition duration-200 hover:shadow-lg hover:shadow-black/30">
+                <img src="images/nestle-logo.png"
+                     alt="Nestlé - Good food, Good life"
+                     class="h-8 w-auto md:h-9">
+            </a>
+
+            <!-- Menu desktop / tablet -->
+            <nav aria-label="Menu utama" class="hidden items-center gap-1 text-sm md:flex">
+                <a href="index.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Home</a>
+                <a href="biodata.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+                <a href="contact_us.html" aria-current="page" class="rounded-full bg-green-700 px-4 py-2 font-semibold text-white">Contact Us</a>
+                <a href="posts.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Posts</a>
+                <a href="freepage.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Free Content Page</a>
+            </nav>
+
+            <!-- Tombol menu mobile -->
+            <button id="menuButton"
+                    type="button"
+                    class="rounded-lg p-2 text-2xl leading-none transition duration-200 hover:bg-white/10 active:scale-95 md:hidden"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                <span id="menuIcon" aria-hidden="true">☰</span>
+            </button>
+
+        </div>
+
+        <!-- Menu mobile: JS menukar class "hidden" <-> "flex" -->
+        <nav id="mobileMenu"
+             aria-label="Menu utama (mobile)"
+             class="hidden flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 text-base md:hidden">
+            <a href="index.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Home</a>
+            <a href="biodata.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+            <a href="contact_us.html" aria-current="page" class="rounded-lg bg-green-700 px-3 py-3 font-semibold text-white">Contact Us</a>
+            <a href="posts.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Posts</a>
+            <a href="freepage.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Free Content Page</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= BANNER ================= -->
+        <section class="bg-[#222222] py-16 text-white md:py-20">
+            <div class="mx-auto max-w-6xl px-6">
+                <p class="mb-4 font-semibold text-green-400">CONTACT US</p>
+                <h1 class="mb-5 text-3xl font-bold md:text-5xl">Student Registration Form</h1>
+                <p class="max-w-2xl text-lg leading-relaxed text-gray-300">
+                    Isi semua kolom di bawah ini. Formulir akan memeriksa isian
+                    sebelum dikirim.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ================= FORMULIR ================= -->
+        <section class="bg-[#F4F5F1] py-12 md:py-16">
+            <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:items-start">
+
+                <!-- Form (kiri, 2 kolom di desktop) -->
+                <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-8 lg:col-span-2">
+
+                    <!-- Demonstration Notice -->
+                    <div class="mb-6 rounded-xl border border-[#16708D]/20 bg-[#16708D]/10 px-4 py-3.5 text-sm leading-relaxed text-[#0f4f64]">
+                        <span class="font-bold">Demonstration Notice:</span>
+                        This is a front-end exercise; it does not collect, transmit, or store personal data.
+                        Please use fictional sample data when testing.
+                    </div>
+
+                    <!-- Ringkasan error -->
+                    <div id="formErrorSummary"
+                         class="mb-6 hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                         role="alert"></div>
+
+                    <!-- Pesan sukses -->
+                    <div id="formSuccess"
+                         tabindex="-1"
+                         class="mb-6 hidden rounded-xl border border-green-200 bg-green-50 p-4 text-green-800 focus:outline-none"
+                         role="status">
+                        <p class="font-semibold">✓ Validation successful — this is a demonstration form.</p>
+                        <p class="mt-1 text-sm">Data is not collected or stored. All fields have been cleared.</p>
+                    </div>
+
+                    <!-- novalidate: validasi dilakukan oleh JavaScript (js/contact.js) -->
+                    <form id="registrationForm" novalidate class="grid gap-5 md:grid-cols-2">
+
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="mb-2 block text-sm font-semibold text-gray-800">Full Name <span class="text-red-600">*</span></label>
+                            <input id="fullName" name="fullName" type="text" autocomplete="name"
+                                   placeholder="e.g. John Doe"
+                                   aria-describedby="error-fullName"
+                                   class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15">
+                            <p id="error-fullName" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Student ID (NIM) -->
+                        <div>
+                            <label for="nim" class="mb-2 block text-sm font-semibold text-gray-800">Student ID (NIM) <span class="text-red-600">*</span></label>
+                            <input id="nim" name="nim" type="text" inputmode="numeric"
+                                   placeholder="e.g. 2581000"
+                                   aria-describedby="error-nim"
+                                   class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15">
+                            <p id="error-nim" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div>
+                            <label for="email" class="mb-2 block text-sm font-semibold text-gray-800">Email Address <span class="text-red-600">*</span></label>
+                            <input id="email" name="email" type="email" autocomplete="email"
+                                   placeholder="example@domain.com"
+                                   aria-describedby="error-email"
+                                   class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15">
+                            <p id="error-email" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Faculty / Major -->
+                        <div>
+                            <label for="faculty" class="mb-2 block text-sm font-semibold text-gray-800">Faculty / Major <span class="text-red-600">*</span></label>
+                            <select id="faculty" name="faculty"
+                                    aria-describedby="error-faculty"
+                                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15">
+                                <option value="">-- Select Faculty / Major --</option>
+                                <option>Information Technology – Informatics Engineering</option>
+                                <option>Information Technology – Information Systems</option>
+                                <option>Mathematics and Natural Sciences</option>
+                                <option>Economics</option>
+                                <option>Nursing Science</option>
+                                <option>Education and Teacher Training</option>
+                                <option>Philosophy</option>
+                            </select>
+                            <p id="error-faculty" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div>
+                            <label for="birthDate" class="mb-2 block text-sm font-semibold text-gray-800">Date of Birth <span class="text-red-600">*</span></label>
+                            <input id="birthDate" name="birthDate" type="date"
+                                   aria-describedby="error-birthDate"
+                                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15">
+                            <p id="error-birthDate" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Gender -->
+                        <fieldset>
+                            <legend class="mb-2 text-sm font-semibold text-gray-800">Gender <span class="text-red-600">*</span></legend>
+                            <div id="genderGroup" class="grid grid-cols-2 gap-3 rounded-xl border border-transparent p-0.5 transition duration-200">
+                                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium transition duration-200 hover:border-green-700 has-checked:border-green-700 has-checked:bg-green-50 has-focus-visible:ring-4 has-focus-visible:ring-green-700/15">
+                                    <input type="radio" name="gender" value="Male" aria-describedby="error-gender" class="h-4 w-4 accent-green-700">
+                                    Male
+                                </label>
+                                <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-gray-300 px-4 py-3 text-sm font-medium transition duration-200 hover:border-green-700 has-checked:border-green-700 has-checked:bg-green-50 has-focus-visible:ring-4 has-focus-visible:ring-green-700/15">
+                                    <input type="radio" name="gender" value="Female" aria-describedby="error-gender" class="h-4 w-4 accent-green-700">
+                                    Female
+                                </label>
+                            </div>
+                            <p id="error-gender" class="mt-2 hidden text-sm text-red-600"></p>
+                        </fieldset>
+
+                        <!-- Address -->
+                        <div class="md:col-span-2">
+                            <label for="address" class="mb-2 block text-sm font-semibold text-gray-800">Address <span class="text-red-600">*</span></label>
+                            <textarea id="address" name="address" rows="3" autocomplete="street-address"
+                                      placeholder="Enter sample street address..."
+                                      aria-describedby="error-address"
+                                      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15"></textarea>
+                            <p id="error-address" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="md:col-span-2">
+                            <label for="phone" class="mb-2 block text-sm font-semibold text-gray-800">Phone Number <span class="text-red-600">*</span></label>
+                            <input id="phone" name="phone" type="text" inputmode="numeric" autocomplete="tel"
+                                   placeholder="Minimum 10 digits, e.g. 081234567890"
+                                   aria-describedby="error-phone"
+                                   class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base transition duration-200 focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-700/15">
+                            <p id="error-phone" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+
+                        <!-- Tombol -->
+                        <div class="flex flex-col gap-3 pt-2 sm:flex-row md:col-span-2">
+                            <button type="submit"
+                                    class="rounded-full bg-green-700 px-7 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-green-600 hover:shadow-lg active:scale-95">
+                                Submit Registration
+                            </button>
+                            <button type="reset"
+                                    class="rounded-full border border-gray-300 px-7 py-3 text-sm font-semibold text-gray-700 transition duration-200 hover:bg-gray-100 active:scale-95">
+                                Reset Form
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Sidebar kanan: Validation Rules + Academic Portals -->
+                <aside class="flex flex-col gap-6">
+
+                    <!-- Kartu Validation Rules -->
+                    <div class="rounded-2xl bg-[#16708D] p-6 text-white shadow-sm md:p-7">
+                        <h2 class="mb-4 text-xl font-bold">Validation Rules</h2>
+                        <ul class="space-y-3 text-sm leading-relaxed text-blue-50">
+                            <li class="flex gap-2.5">
+                                <span aria-hidden="true">•</span>
+                                <span>All fields must be filled in before submission.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span aria-hidden="true">•</span>
+                                <span>Email must follow a valid format (e.g. <code class="rounded bg-white/15 px-1.5 py-0.5 font-mono text-xs">name@domain.com</code>).</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span aria-hidden="true">•</span>
+                                <span>Phone Number accepts numeric digits (<code class="rounded bg-white/15 px-1.5 py-0.5 font-mono text-xs">0–9</code>) only.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span aria-hidden="true">•</span>
+                                <span>Phone Number must have at least <strong>10 digits</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kartu Academic Portals -->
+                    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 md:p-7">
+                        <h2 class="mb-2 text-lg font-bold text-gray-900">Academic Portals</h2>
+                        <p class="mb-5 text-sm leading-relaxed text-gray-600">
+                            Visit the official faculty and university websites:
+                        </p>
+                        <div class="flex flex-col gap-3">
+                            <a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between rounded-xl border border-gray-200 bg-[#F4F5F1] px-4 py-3 text-sm font-semibold text-gray-800 transition duration-200 hover:border-green-700 hover:bg-green-50 hover:text-green-800">
+                                <span>FTI UNAI</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://www.unai.edu/" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between rounded-xl border border-gray-200 bg-[#F4F5F1] px-4 py-3 text-sm font-semibold text-gray-800 transition duration-200 hover:border-green-700 hover:bg-green-50 hover:text-green-800">
+                                <span>UNAI Website</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER (sama di semua halaman) ================= -->
+    <footer class="text-white">
+
+        <!-- Tiga kolom informasi (seperti situs asli) -->
+        <div class="bg-[#16708D]">
+            <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Berita tentang Nestlé</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Ikuti kabar dan siaran pers terbaru dari Nestlé Indonesia.
+                    </p>
+                    <a href="index.html#berita"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Lihat berita terbaru →
+                    </a>
+                </div>
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Masalah Kepatuhan</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Pelajari cara melaporkan dugaan pelanggaran kebijakan
+                        perusahaan melalui saluran Speak Up.
+                    </p>
+                    <a href="https://www.nestle.co.id/"
+                       target="_blank" rel="noopener"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Kunjungi situs resmi →
+                    </a>
+                </div>
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Hubungi Kami</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Punya pertanyaan? Isi formulir di halaman Contact Us.
+                    </p>
+                    <a href="contact_us.html"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Buka formulir →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bagian bawah -->
+        <div class="bg-[#222222] text-gray-300">
+            <div class="mx-auto max-w-7xl px-6 py-12">
+
+                <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <div class="sm:col-span-2">
+                        <span class="mb-5 inline-block rounded-md bg-white px-3 py-2">
+                            <img src="images/nestle-logo.png"
+                                 alt="Nestlé - Good food, Good life"
+                                 class="h-9 w-auto">
+                        </span>
+                        <p class="max-w-md leading-relaxed">
+                            Menghadirkan makanan dan minuman berkualitas
+                            untuk kehidupan yang lebih baik.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Halaman</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li><a href="index.html" class="transition duration-200 hover:text-green-400">Home</a></li>
+                            <li><a href="biodata.html" class="transition duration-200 hover:text-green-400">Biodata</a></li>
+                            <li><a href="contact_us.html" class="transition duration-200 hover:text-green-400">Contact Us</a></li>
+                            <li><a href="posts.html" class="transition duration-200 hover:text-green-400">Posts</a></li>
+                            <li><a href="freepage.html" class="transition duration-200 hover:text-green-400">Free Content Page</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Tautan Kampus</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li>
+                                <a href="https://fti.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    FTI UNAI ↗
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    Website UNAI ↗
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <hr class="my-10 border-gray-700">
+
+                <div class="flex flex-col items-start justify-between gap-4 text-sm md:flex-row md:items-center">
+                    <p class="text-gray-400">
+                        © 2026 Piersen Matthew George (2581033). Replika homepage Nestlé Indonesia
+                        untuk proyek akhir mata kuliah, bukan situs resmi Nestlé.
+                    </p>
+                    <a href="#top" class="shrink-0 transition duration-200 hover:text-white">
+                        Kembali ke Atas ↑
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Tombol kembali ke atas (muncul setelah scroll) -->
+    <button id="backToTop"
+            type="button"
+            tabindex="-1"
+            aria-label="Kembali ke atas"
+            class="pointer-events-none fixed bottom-5 right-5 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full bg-green-700 text-xl text-white opacity-0 shadow-lg transition duration-300 hover:bg-green-600 active:scale-90">
+        ↑
+    </button>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+
+</body>
+</html>

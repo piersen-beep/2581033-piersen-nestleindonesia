@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Menampilkan data post dari JSONPlaceholder dengan Fetch API.">
+
+    <title>Posts - Nestlé Indonesia (Proyek Akhir)</title>
+    <link rel="icon" type="image/png" href="images/nestle-icon.png">
+
+    <!-- Tailwind CSS (versi browser/CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Gaya fokus keyboard untuk semua link & tombol -->
+    <style type="text/tailwindcss">
+        @layer base {
+            a:focus-visible,
+            button:focus-visible {
+                @apply outline-2 outline-offset-2 outline-green-500;
+            }
+        }
+    </style>
+</head>
+
+<body id="top" class="bg-white text-gray-800 antialiased">
+
+    <!-- ================= HEADER (sama di semua halaman) ================= -->
+    <header class="sticky top-0 z-50 bg-[#222222] text-white shadow-md">
+
+        <!-- Bar atas (seperti situs asli) -->
+        <div class="hidden border-b border-white/10 bg-black/30 text-xs text-gray-300 sm:block">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
+                <span>🌐 Indonesia</span>
+                <a href="contact_us.html"
+                   class="transition duration-200 hover:text-green-400">
+                    Kontak Kami
+                </a>
+            </div>
+        </div>
+
+        <!-- Logo + menu -->
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+
+            <a href="index.html"
+               class="rounded-md bg-white px-3 py-2 transition duration-200 hover:shadow-lg hover:shadow-black/30">
+                <img src="images/nestle-logo.png"
+                     alt="Nestlé - Good food, Good life"
+                     class="h-8 w-auto md:h-9">
+            </a>
+
+            <!-- Menu desktop / tablet -->
+            <nav aria-label="Menu utama" class="hidden items-center gap-1 text-sm md:flex">
+                <a href="index.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Home</a>
+                <a href="biodata.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+                <a href="contact_us.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Contact Us</a>
+                <a href="posts.html" aria-current="page" class="rounded-full bg-green-700 px-4 py-2 font-semibold text-white">Posts</a>
+                <a href="freepage.html" class="rounded-full px-4 py-2 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Free Content Page</a>
+            </nav>
+
+            <!-- Tombol menu mobile -->
+            <button id="menuButton"
+                    type="button"
+                    class="rounded-lg p-2 text-2xl leading-none transition duration-200 hover:bg-white/10 active:scale-95 md:hidden"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                <span id="menuIcon" aria-hidden="true">☰</span>
+            </button>
+
+        </div>
+
+        <!-- Menu mobile: JS menukar class "hidden" <-> "flex" -->
+        <nav id="mobileMenu"
+             aria-label="Menu utama (mobile)"
+             class="hidden flex-col gap-1 border-t border-white/10 px-5 pb-4 pt-2 text-base md:hidden">
+            <a href="index.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Home</a>
+            <a href="biodata.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Biodata</a>
+            <a href="contact_us.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Contact Us</a>
+            <a href="posts.html" aria-current="page" class="rounded-lg bg-green-700 px-3 py-3 font-semibold text-white">Posts</a>
+            <a href="freepage.html" class="rounded-lg px-3 py-3 text-gray-200 transition duration-200 hover:bg-white/10 hover:text-green-400 active:bg-white/20">Free Content Page</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================= BANNER ================= -->
+        <section class="bg-[#222222] py-16 text-white md:py-20">
+            <div class="mx-auto max-w-6xl px-6">
+                <p class="mb-4 font-semibold text-green-400">POSTS</p>
+                <h1 class="mb-5 text-3xl font-bold md:text-5xl">Postingan dari API</h1>
+                <p class="max-w-2xl text-lg leading-relaxed text-gray-300">
+                    Data di halaman ini diambil langsung dengan Fetch API dari JSONPlaceholder.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ================= DATA POST ================= -->
+        <section class="bg-[#F4F5F1] py-12 md:py-16">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6">
+
+                <!-- Cara menentukan ID post dari NIM -->
+                <div class="mb-8 grid grid-cols-3 gap-3 text-center sm:gap-4">
+                    <div class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5">
+                        <p class="text-xs text-gray-500 sm:text-sm">NIM</p>
+                        <p id="nimValue" class="mt-1 text-lg font-bold sm:text-2xl">2581033</p>
+                    </div>
+                    <div class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5">
+                        <p class="text-xs text-gray-500 sm:text-sm">2 digit terakhir</p>
+                        <p id="lastTwoValue" class="mt-1 text-lg font-bold sm:text-2xl">33</p>
+                    </div>
+                    <div class="rounded-xl bg-green-700 p-4 text-white shadow-sm">
+                        <p class="text-xs text-green-100 sm:text-sm">Post ID</p>
+                        <p id="postIdValue" class="mt-1 text-lg font-bold sm:text-2xl">33</p>
+                    </div>
+                </div>
+
+                <p class="mb-6 text-sm text-gray-500">
+                    Endpoint:
+                    <code id="endpoint" class="break-all rounded bg-white px-2 py-1 text-gray-700 ring-1 ring-black/5"></code>
+                </p>
+
+                <!-- Isi diganti oleh js/posts.js: loading → data post / pesan error -->
+                <div id="postState" aria-live="polite">
+                    <div class="flex items-center gap-3 rounded-2xl bg-white p-6 text-gray-600 shadow-sm ring-1 ring-black/5">
+                        <span class="h-5 w-5 animate-spin rounded-full border-2 border-green-700 border-t-transparent"></span>
+                        Memuat data post…
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER (sama di semua halaman) ================= -->
+    <footer class="text-white">
+
+        <!-- Tiga kolom informasi (seperti situs asli) -->
+        <div class="bg-[#16708D]">
+            <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Berita tentang Nestlé</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Ikuti kabar dan siaran pers terbaru dari Nestlé Indonesia.
+                    </p>
+                    <a href="index.html#berita"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Lihat berita terbaru →
+                    </a>
+                </div>
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Masalah Kepatuhan</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Pelajari cara melaporkan dugaan pelanggaran kebijakan
+                        perusahaan melalui saluran Speak Up.
+                    </p>
+                    <a href="https://www.nestle.co.id/"
+                       target="_blank" rel="noopener"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Kunjungi situs resmi →
+                    </a>
+                </div>
+
+                <div>
+                    <h2 class="mb-4 text-xl font-bold">Hubungi Kami</h2>
+                    <p class="mb-5 leading-relaxed text-blue-100">
+                        Punya pertanyaan? Isi formulir di halaman Contact Us.
+                    </p>
+                    <a href="contact_us.html"
+                       class="inline-block font-semibold underline-offset-4 transition duration-200 hover:translate-x-1 hover:underline">
+                        Buka formulir →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bagian bawah -->
+        <div class="bg-[#222222] text-gray-300">
+            <div class="mx-auto max-w-7xl px-6 py-12">
+
+                <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+                    <div class="sm:col-span-2">
+                        <span class="mb-5 inline-block rounded-md bg-white px-3 py-2">
+                            <img src="images/nestle-logo.png"
+                                 alt="Nestlé - Good food, Good life"
+                                 class="h-9 w-auto">
+                        </span>
+                        <p class="max-w-md leading-relaxed">
+                            Menghadirkan makanan dan minuman berkualitas
+                            untuk kehidupan yang lebih baik.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Halaman</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li><a href="index.html" class="transition duration-200 hover:text-green-400">Home</a></li>
+                            <li><a href="biodata.html" class="transition duration-200 hover:text-green-400">Biodata</a></li>
+                            <li><a href="contact_us.html" class="transition duration-200 hover:text-green-400">Contact Us</a></li>
+                            <li><a href="posts.html" class="transition duration-200 hover:text-green-400">Posts</a></li>
+                            <li><a href="freepage.html" class="transition duration-200 hover:text-green-400">Free Content Page</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-lg font-bold text-white">Tautan Kampus</h2>
+                        <ul class="flex flex-col gap-3 text-sm">
+                            <li>
+                                <a href="https://fti.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    FTI UNAI ↗
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.unai.edu/" target="_blank" rel="noopener"
+                                   class="transition duration-200 hover:text-green-400">
+                                    Website UNAI ↗
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <hr class="my-10 border-gray-700">
+
+                <div class="flex flex-col items-start justify-between gap-4 text-sm md:flex-row md:items-center">
+                    <p class="text-gray-400">
+                        © 2026 Piersen Matthew George (2581033). Replika homepage Nestlé Indonesia
+                        untuk proyek akhir mata kuliah, bukan situs resmi Nestlé.
+                    </p>
+                    <a href="#top" class="shrink-0 transition duration-200 hover:text-white">
+                        Kembali ke Atas ↑
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Tombol kembali ke atas (muncul setelah scroll) -->
+    <button id="backToTop"
+            type="button"
+            tabindex="-1"
+            aria-label="Kembali ke atas"
+            class="pointer-events-none fixed bottom-5 right-5 z-40 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full bg-green-700 text-xl text-white opacity-0 shadow-lg transition duration-300 hover:bg-green-600 active:scale-90">
+        ↑
+    </button>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/posts.js"></script>
+
+</body>
+</html>
